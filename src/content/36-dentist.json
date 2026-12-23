@@ -1,0 +1,33 @@
+{
+  "id": "dentist",
+  "title": "看牙醫",
+  "level": "A2",
+  "words": [
+    { "term": "dentist", "meaning": "牙醫", "example": "I have to see the dentist." },
+    { "term": "toothache", "meaning": "牙痛", "example": "I have a terrible toothache." },
+    { "term": "cavity", "meaning": "蛀牙", "example": "You have a small cavity." },
+    { "term": "filling", "meaning": "補牙", "example": "You need a filling." },
+    { "term": "check-up", "meaning": "健康檢查；定期檢查", "example": "I go for a check-up twice a year." },
+    { "term": "clean my teeth", "meaning": "洗牙", "example": "I'd like to clean my teeth." },
+    { "term": "gum", "meaning": "牙齦", "example": "My gums bleed when I brush." },
+    { "term": "brush", "meaning": "刷（牙）", "example": "Brush your teeth twice a day." },
+    { "term": "floss", "meaning": "牙線；用牙線清潔", "example": "Do you floss every day?" },
+    { "term": "open wide", "meaning": "嘴巴張大", "example": "Please open wide." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "What brings you in today?", "zh": "今天怎麼了？" },
+    { "speaker": "B", "en": "I have a toothache on the left side.", "zh": "我左邊牙齒痛。" },
+    { "speaker": "A", "en": "Let me take a look. Please open wide.", "zh": "我看一下，嘴巴張大。" },
+    { "speaker": "A", "en": "You have a small cavity. You need a filling.", "zh": "你有一顆小蛀牙，需要補牙。" },
+    { "speaker": "B", "en": "Will it hurt?", "zh": "會痛嗎？" },
+    { "speaker": "A", "en": "Not much. And please floss every day.", "zh": "不太會。還有請每天用牙線。" }
+  ],
+  "patterns": [
+    { "en": "I have a ___ on the ___ side.", "zh": "我……邊有……", "example": "I have a pain on the right side." },
+    { "en": "Will it ___?", "zh": "會……嗎？", "example": "Will it take long?" }
+  ],
+  "questions": [
+    { "q": "Where is B's toothache?", "options": ["Left side", "Right side", "Front teeth"], "answer": 0 },
+    { "q": "What does B need?", "options": ["A cleaning", "A filling", "Nothing"], "answer": 1 }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "supermarket",
+  "title": "超市",
+  "level": "A2",
+  "words": [
+    { "term": "aisle", "meaning": "（賣場的）走道", "example": "The rice is in aisle five." },
+    { "term": "shopping cart", "meaning": "購物車", "example": "Let's get a shopping cart." },
+    { "term": "fresh", "meaning": "新鮮的", "example": "Are these vegetables fresh?" },
+    { "term": "frozen", "meaning": "冷凍的", "example": "Frozen food is at the back." },
+    { "term": "out of stock", "meaning": "缺貨", "example": "Sorry, the milk is out of stock." },
+    { "term": "expiration date", "meaning": "有效期限", "example": "Check the expiration date first." },
+    { "term": "checkout", "meaning": "結帳櫃檯", "example": "The checkout line is very long." },
+    { "term": "plastic bag", "meaning": "塑膠袋", "example": "Do you need a plastic bag?" },
+    { "term": "buy one get one free", "meaning": "買一送一", "example": "The juice is buy one get one free." },
+    { "term": "a dozen", "meaning": "一打（十二個）", "example": "I need a dozen eggs." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Excuse me, where can I find the eggs?", "zh": "不好意思，雞蛋在哪裡？" },
+    { "speaker": "B", "en": "They're in aisle three, next to the milk.", "zh": "在第三排走道，牛奶旁邊。" },
+    { "speaker": "A", "en": "Thanks. Do you have fresh strawberries?", "zh": "謝謝。有新鮮草莓嗎？" },
+    { "speaker": "B", "en": "Sorry, they're out of stock today. We have frozen ones.", "zh": "抱歉，今天缺貨，我們有冷凍的。" },
+    { "speaker": "A", "en": "That's OK. Is this juice on sale?", "zh": "沒關係。這個果汁有特價嗎？" },
+    { "speaker": "B", "en": "Yes, it's buy one get one free this week.", "zh": "有，這週買一送一。" }
+  ],
+  "patterns": [
+    { "en": "Where can I find ___?", "zh": "……在哪裡可以找到？", "example": "Where can I find the bread?" },
+    { "en": "Do you have any ___?", "zh": "你們有……嗎？", "example": "Do you have any oat milk?" }
+  ],
+  "questions": [
+    { "q": "Where are the eggs?", "options": ["Aisle three", "Aisle five", "At the checkout"], "answer": 0 },
+    { "q": "What is out of stock?", "options": ["Eggs", "Juice", "Fresh strawberries"], "answer": 2 }
+  ]
+}

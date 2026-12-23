@@ -1,0 +1,33 @@
+{
+  "id": "bank",
+  "title": "銀行",
+  "level": "A2",
+  "words": [
+    { "term": "open an account", "meaning": "開戶", "example": "I'd like to open an account." },
+    { "term": "ID card", "meaning": "身分證", "example": "Please show me your ID card." },
+    { "term": "deposit money", "meaning": "存錢", "example": "I want to deposit money into my account." },
+    { "term": "withdraw", "meaning": "提款", "example": "I need to withdraw 3,000 dollars." },
+    { "term": "ATM", "meaning": "提款機", "example": "Is there an ATM near here?" },
+    { "term": "transfer", "meaning": "轉帳", "example": "Can I transfer money online?" },
+    { "term": "exchange rate", "meaning": "匯率", "example": "What's the exchange rate today?" },
+    { "term": "fee", "meaning": "手續費", "example": "Is there a fee for this?" },
+    { "term": "balance", "meaning": "餘額", "example": "I want to check my balance." },
+    { "term": "fill out", "meaning": "填寫（表格）", "example": "Please fill out this form." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, I'd like to exchange some US dollars.", "zh": "你好，我想換一些美金。" },
+    { "speaker": "B", "en": "Sure. Please fill out this form and show me your ID card.", "zh": "好的，請填寫這張表格，並出示身分證。" },
+    { "speaker": "A", "en": "What's the exchange rate today?", "zh": "今天的匯率是多少？" },
+    { "speaker": "B", "en": "It's about thirty-two dollars to one US dollar.", "zh": "大約三十二元換一美元。" },
+    { "speaker": "A", "en": "Is there a fee?", "zh": "有手續費嗎？" },
+    { "speaker": "B", "en": "Yes, there's a small fee of one hundred dollars.", "zh": "有，手續費一百元。" }
+  ],
+  "patterns": [
+    { "en": "I'd like to ___.", "zh": "我想要……（禮貌說法）", "example": "I'd like to open an account." },
+    { "en": "Is there a fee for ___?", "zh": "……要手續費嗎？", "example": "Is there a fee for using this ATM?" }
+  ],
+  "questions": [
+    { "q": "What does A want to do?", "options": ["Open an account", "Exchange money", "Withdraw money"], "answer": 1 },
+    { "q": "How much is the fee?", "options": ["Thirty-two dollars", "One hundred dollars", "No fee"], "answer": 1 }
+  ]
+}

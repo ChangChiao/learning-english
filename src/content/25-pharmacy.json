@@ -1,0 +1,33 @@
+{
+  "id": "pharmacy",
+  "title": "藥局",
+  "level": "A2",
+  "words": [
+    { "term": "pharmacy", "meaning": "藥局", "example": "Is there a pharmacy nearby?" },
+    { "term": "pharmacist", "meaning": "藥師", "example": "Ask the pharmacist for advice." },
+    { "term": "prescription", "meaning": "處方箋", "example": "Do I need a prescription for this?" },
+    { "term": "painkiller", "meaning": "止痛藥", "example": "I need a painkiller for my back." },
+    { "term": "cold medicine", "meaning": "感冒藥", "example": "This cold medicine makes you sleepy." },
+    { "term": "side effect", "meaning": "副作用", "example": "Are there any side effects?" },
+    { "term": "drowsy", "meaning": "想睡的", "example": "It may make you drowsy." },
+    { "term": "before meals", "meaning": "飯前", "example": "Take it thirty minutes before meals." },
+    { "term": "Band-Aid", "meaning": "OK 繃", "example": "I need a Band-Aid for my finger." },
+    { "term": "mask", "meaning": "口罩", "example": "Can I buy a box of masks?" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, I have a runny nose. Do you have any cold medicine?", "zh": "你好，我流鼻水，有感冒藥嗎？" },
+    { "speaker": "B", "en": "Yes. You don't need a prescription for this one.", "zh": "有，這個不需要處方箋。" },
+    { "speaker": "A", "en": "Are there any side effects?", "zh": "有副作用嗎？" },
+    { "speaker": "B", "en": "It may make you drowsy, so don't drive after taking it.", "zh": "可能會想睡，吃完不要開車。" },
+    { "speaker": "A", "en": "OK. How often should I take it?", "zh": "好，要多久吃一次？" },
+    { "speaker": "B", "en": "Three times a day, after meals.", "zh": "一天三次，飯後吃。" }
+  ],
+  "patterns": [
+    { "en": "Do you have anything for ___?", "zh": "有治……的藥嗎？", "example": "Do you have anything for a headache?" },
+    { "en": "How often should I ___?", "zh": "我應該多久……一次？", "example": "How often should I change the bandage?" }
+  ],
+  "questions": [
+    { "q": "What's A's problem?", "options": ["A runny nose", "A back pain", "A cut finger"], "answer": 0 },
+    { "q": "Why shouldn't A drive?", "options": ["The medicine is strong", "It may make A drowsy", "A has a fever"], "answer": 1 }
+  ]
+}

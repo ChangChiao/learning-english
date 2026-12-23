@@ -1,0 +1,33 @@
+{
+  "id": "post-office",
+  "title": "郵局寄件",
+  "level": "A2",
+  "words": [
+    { "term": "send", "meaning": "寄送", "example": "I want to send this to Japan." },
+    { "term": "package", "meaning": "包裹", "example": "This package is quite heavy." },
+    { "term": "envelope", "meaning": "信封", "example": "Can I buy an envelope here?" },
+    { "term": "stamp", "meaning": "郵票", "example": "I need two stamps, please." },
+    { "term": "address", "meaning": "地址", "example": "Please write the address clearly." },
+    { "term": "weigh", "meaning": "秤重", "example": "Let me weigh your package." },
+    { "term": "by air", "meaning": "航空寄送", "example": "Sending it by air is faster." },
+    { "term": "by sea", "meaning": "海運寄送", "example": "By sea is cheaper but slower." },
+    { "term": "tracking number", "meaning": "追蹤號碼", "example": "Here is your tracking number." },
+    { "term": "arrive", "meaning": "抵達；送達", "example": "When will it arrive?" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, I'd like to send this package to Canada.", "zh": "你好，我想寄這個包裹到加拿大。" },
+    { "speaker": "B", "en": "Let me weigh it. By air or by sea?", "zh": "我先秤重。要航空還是海運？" },
+    { "speaker": "A", "en": "Which is faster?", "zh": "哪個比較快？" },
+    { "speaker": "B", "en": "By air. It will arrive in about one week.", "zh": "航空，大約一週會送到。" },
+    { "speaker": "A", "en": "OK, by air, please.", "zh": "好，請寄航空。" },
+    { "speaker": "B", "en": "Here is your tracking number. You can check it online.", "zh": "這是追蹤號碼，可以上網查詢。" }
+  ],
+  "patterns": [
+    { "en": "I'd like to send this to ___.", "zh": "我想把這個寄到……", "example": "I'd like to send this to Korea." },
+    { "en": "Which is ___, A or B?", "zh": "A 和 B 哪個比較……？", "example": "Which is cheaper, by air or by sea?" }
+  ],
+  "questions": [
+    { "q": "Where is A sending the package?", "options": ["Japan", "Canada", "Korea"], "answer": 1 },
+    { "q": "How long will it take?", "options": ["One day", "One week", "One month"], "answer": 1 }
+  ]
+}

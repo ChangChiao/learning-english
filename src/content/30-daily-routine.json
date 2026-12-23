@@ -1,0 +1,33 @@
+{
+  "id": "daily-routine",
+  "title": "一天的作息",
+  "level": "A2",
+  "words": [
+    { "term": "wake up", "meaning": "醒來", "example": "I wake up at seven." },
+    { "term": "get up", "meaning": "起床", "example": "I get up right after my alarm." },
+    { "term": "alarm", "meaning": "鬧鐘", "example": "I didn't hear my alarm." },
+    { "term": "take a shower", "meaning": "洗澡（淋浴）", "example": "I take a shower every morning." },
+    { "term": "commute", "meaning": "通勤", "example": "My commute is forty minutes." },
+    { "term": "lunch break", "meaning": "午休", "example": "I take a walk during my lunch break." },
+    { "term": "get off work", "meaning": "下班", "example": "I usually get off work at six." },
+    { "term": "go to bed", "meaning": "上床睡覺", "example": "I go to bed around midnight." },
+    { "term": "usually", "meaning": "通常", "example": "I usually cook dinner at home." },
+    { "term": "stay up late", "meaning": "熬夜", "example": "I stayed up late last night." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "You look tired. Did you stay up late?", "zh": "你看起來好累，熬夜了嗎？" },
+    { "speaker": "B", "en": "Yes, I went to bed at two and didn't hear my alarm.", "zh": "對，兩點才睡，沒聽到鬧鐘。" },
+    { "speaker": "A", "en": "What time do you usually get up?", "zh": "你通常幾點起床？" },
+    { "speaker": "B", "en": "At seven. My commute is about an hour.", "zh": "七點，我通勤大概一小時。" },
+    { "speaker": "A", "en": "That's long. When do you get off work?", "zh": "好久。你幾點下班？" },
+    { "speaker": "B", "en": "Usually at six. Tonight I'll go to bed early!", "zh": "通常六點。今晚我要早點睡！" }
+  ],
+  "patterns": [
+    { "en": "I usually ___ at ___.", "zh": "我通常在……點……", "example": "I usually have breakfast at eight." },
+    { "en": "What time do you ___?", "zh": "你幾點……？", "example": "What time do you go to bed?" }
+  ],
+  "questions": [
+    { "q": "Why is B tired?", "options": ["B worked late", "B stayed up late", "B's commute is long"], "answer": 1 },
+    { "q": "How long is B's commute?", "options": ["Ten minutes", "Half an hour", "About an hour"], "answer": 2 }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "pets",
+  "title": "寵物",
+  "level": "A2",
+  "words": [
+    { "term": "pet", "meaning": "寵物", "example": "Do you have any pets?" },
+    { "term": "puppy", "meaning": "小狗", "example": "We just got a puppy." },
+    { "term": "kitten", "meaning": "小貓", "example": "The kitten is so cute." },
+    { "term": "walk the dog", "meaning": "遛狗", "example": "I walk the dog every evening." },
+    { "term": "feed", "meaning": "餵食", "example": "Did you feed the cat?" },
+    { "term": "vet", "meaning": "獸醫", "example": "We took him to the vet." },
+    { "term": "adopt", "meaning": "領養", "example": "We adopted her from a shelter." },
+    { "term": "shelter", "meaning": "收容所", "example": "There are many dogs at the shelter." },
+    { "term": "friendly", "meaning": "親人的；友善的", "example": "Is your dog friendly?" },
+    { "term": "take care of", "meaning": "照顧", "example": "Can you take care of my cat this weekend?" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Your dog is so cute! Is he friendly?", "zh": "你的狗好可愛！他親人嗎？" },
+    { "speaker": "B", "en": "Yes, very. We adopted him from a shelter last year.", "zh": "很親人。我們去年從收容所領養的。" },
+    { "speaker": "A", "en": "That's great. How often do you walk him?", "zh": "真好。你多久遛他一次？" },
+    { "speaker": "B", "en": "Twice a day, morning and evening.", "zh": "一天兩次，早上和晚上。" },
+    { "speaker": "B", "en": "Could you take care of him this weekend? I'm going away.", "zh": "這週末可以幫我照顧他嗎？我要出門。" },
+    { "speaker": "A", "en": "Sure! Just tell me when to feed him.", "zh": "好啊！告訴我什麼時候餵他就好。" }
+  ],
+  "patterns": [
+    { "en": "How often do you ___?", "zh": "你多久……一次？", "example": "How often do you take him to the vet?" },
+    { "en": "Could you take care of ___?", "zh": "可以幫忙照顧……嗎？", "example": "Could you take care of my plants?" }
+  ],
+  "questions": [
+    { "q": "Where did B get the dog?", "options": ["A pet shop", "A shelter", "A friend"], "answer": 1 },
+    { "q": "How often does B walk the dog?", "options": ["Once a day", "Twice a day", "Three times a day"], "answer": 1 }
+  ]
+}

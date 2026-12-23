@@ -1,0 +1,33 @@
+{
+  "id": "weather",
+  "title": "天氣",
+  "level": "A2",
+  "words": [
+    { "term": "sunny", "meaning": "晴朗的", "example": "It's sunny and warm today." },
+    { "term": "cloudy", "meaning": "多雲的", "example": "It's a little cloudy this morning." },
+    { "term": "humid", "meaning": "潮濕的；悶熱的", "example": "Taipei is very humid in summer." },
+    { "term": "typhoon", "meaning": "颱風", "example": "A typhoon is coming this weekend." },
+    { "term": "forecast", "meaning": "天氣預報", "example": "What's the forecast for tomorrow?" },
+    { "term": "temperature", "meaning": "溫度", "example": "The temperature will drop tonight." },
+    { "term": "degrees", "meaning": "度", "example": "It's thirty-five degrees outside!" },
+    { "term": "chance of rain", "meaning": "降雨機率", "example": "There's a high chance of rain." },
+    { "term": "umbrella", "meaning": "雨傘", "example": "Don't forget your umbrella." },
+    { "term": "freezing", "meaning": "冷得要命的", "example": "It's freezing this morning!" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "It's so hot and humid today.", "zh": "今天好熱又好悶。" },
+    { "speaker": "B", "en": "Yeah, it's thirty-four degrees. Did you see the forecast?", "zh": "對啊，三十四度。你有看天氣預報嗎？" },
+    { "speaker": "A", "en": "Yes. There's a typhoon coming on Friday.", "zh": "有，星期五有颱風要來。" },
+    { "speaker": "B", "en": "Really? Will we have a day off?", "zh": "真的嗎？會放颱風假嗎？" },
+    { "speaker": "A", "en": "Maybe. There's a high chance of rain all weekend.", "zh": "可能吧。整個週末降雨機率都很高。" },
+    { "speaker": "B", "en": "I'd better buy a new umbrella.", "zh": "我最好買把新傘。" }
+  ],
+  "patterns": [
+    { "en": "It's ___ today.", "zh": "今天……（天氣）", "example": "It's windy today." },
+    { "en": "There's a chance of ___.", "zh": "有可能會……", "example": "There's a chance of thunderstorms tonight." }
+  ],
+  "questions": [
+    { "q": "What's the weather like today?", "options": ["Cold and dry", "Hot and humid", "Cloudy and cool"], "answer": 1 },
+    { "q": "When is the typhoon coming?", "options": ["Tomorrow", "Friday", "Next week"], "answer": 1 }
+  ]
+}

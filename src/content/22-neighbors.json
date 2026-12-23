@@ -1,0 +1,33 @@
+{
+  "id": "neighbors",
+  "title": "和鄰居相處",
+  "level": "A2",
+  "words": [
+    { "term": "neighbor", "meaning": "鄰居", "example": "My neighbor is very friendly." },
+    { "term": "next door", "meaning": "隔壁", "example": "I live next door." },
+    { "term": "upstairs", "meaning": "樓上", "example": "The family upstairs has a baby." },
+    { "term": "downstairs", "meaning": "樓下", "example": "There's a café downstairs." },
+    { "term": "loud", "meaning": "大聲的", "example": "The music is too loud." },
+    { "term": "turn down", "meaning": "調小聲", "example": "Could you turn down the TV?" },
+    { "term": "parking space", "meaning": "停車位", "example": "Is this your parking space?" },
+    { "term": "garbage", "meaning": "垃圾", "example": "When do you take out the garbage?" },
+    { "term": "borrow", "meaning": "借（入）", "example": "Can I borrow a ladder?" },
+    { "term": "do me a favor", "meaning": "幫我一個忙", "example": "Could you do me a favor?" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, I'm your new neighbor. I just moved in next door.", "zh": "嗨，我是新鄰居，剛搬到隔壁。" },
+    { "speaker": "B", "en": "Welcome! I'm Linda. Let me know if you need anything.", "zh": "歡迎！我是 Linda，需要什麼跟我說。" },
+    { "speaker": "A", "en": "Thanks. Could you do me a favor? Can I borrow a ladder?", "zh": "謝謝。可以幫我個忙嗎？可以借我梯子嗎？" },
+    { "speaker": "B", "en": "Sure. Oh, and the garbage truck comes at eight p.m.", "zh": "當然。對了，垃圾車晚上八點來。" },
+    { "speaker": "A", "en": "Good to know. Is it quiet here at night?", "zh": "知道了。這裡晚上安靜嗎？" },
+    { "speaker": "B", "en": "Mostly. Sometimes the people upstairs are a bit loud.", "zh": "大部分是。有時候樓上會有點吵。" }
+  ],
+  "patterns": [
+    { "en": "Can I borrow ___?", "zh": "可以借我……嗎？", "example": "Can I borrow your scissors?" },
+    { "en": "Could you ___, please?", "zh": "可以請你……嗎？", "example": "Could you turn down the music, please?" }
+  ],
+  "questions": [
+    { "q": "What does A want to borrow?", "options": ["A ladder", "An umbrella", "A car"], "answer": 0 },
+    { "q": "When does the garbage truck come?", "options": ["6 p.m.", "8 p.m.", "8 a.m."], "answer": 1 }
+  ]
+}

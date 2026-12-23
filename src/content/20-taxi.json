@@ -1,0 +1,34 @@
+{
+  "id": "taxi",
+  "title": "搭計程車",
+  "level": "A2",
+  "words": [
+    { "term": "take a taxi", "meaning": "搭計程車", "example": "Let's take a taxi. It's raining." },
+    { "term": "call a taxi", "meaning": "叫車", "example": "Can you call a taxi for me?" },
+    { "term": "trunk", "meaning": "後車廂", "example": "Can you open the trunk, please?" },
+    { "term": "traffic", "meaning": "交通；車流", "example": "There's a lot of traffic today." },
+    { "term": "traffic jam", "meaning": "塞車", "example": "We're stuck in a traffic jam." },
+    { "term": "in a hurry", "meaning": "趕時間", "example": "I'm in a hurry. Can you go faster?" },
+    { "term": "pull over", "meaning": "靠邊停車", "example": "Please pull over here." },
+    { "term": "drop off", "meaning": "讓……下車", "example": "Can you drop me off at the gate?" },
+    { "term": "keep the change", "meaning": "不用找了", "example": "Here's 300. Keep the change." },
+    { "term": "seat belt", "meaning": "安全帶", "example": "Please fasten your seat belt." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, to the train station, please. I'm in a hurry.", "zh": "你好，到火車站，我在趕時間。" },
+    { "speaker": "B", "en": "OK. There's a lot of traffic, but I'll take a faster road.", "zh": "好。車很多，不過我走比較快的路。" },
+    { "speaker": "A", "en": "Thank you. How long will it take?", "zh": "謝謝。要多久？" },
+    { "speaker": "B", "en": "About fifteen minutes. Please fasten your seat belt.", "zh": "大約十五分鐘。請繫好安全帶。" },
+    { "speaker": "A", "en": "Can you drop me off at the north gate?", "zh": "可以讓我在北門下車嗎？" },
+    { "speaker": "B", "en": "Sure. That's 250 dollars.", "zh": "沒問題，兩百五十元。" },
+    { "speaker": "A", "en": "Here's 300. Keep the change.", "zh": "這是三百，不用找了。" }
+  ],
+  "patterns": [
+    { "en": "To ___, please.", "zh": "請到……", "example": "To the airport, please." },
+    { "en": "How long will it take to ___?", "zh": "……要多久？", "example": "How long will it take to get there?" }
+  ],
+  "questions": [
+    { "q": "Where is A going?", "options": ["The airport", "The train station", "A hotel"], "answer": 1 },
+    { "q": "How much does A pay?", "options": ["250 dollars", "300 dollars", "150 dollars"], "answer": 1 }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "food-delivery",
+  "title": "叫外送",
+  "level": "A2",
+  "words": [
+    { "term": "order food", "meaning": "叫外賣；點餐", "example": "Let's order food tonight." },
+    { "term": "delivery fee", "meaning": "外送費", "example": "The delivery fee is forty dollars." },
+    { "term": "delivery driver", "meaning": "外送員", "example": "The delivery driver is downstairs." },
+    { "term": "on the way", "meaning": "在路上了", "example": "Your food is on the way." },
+    { "term": "late", "meaning": "遲到的；晚的", "example": "The order is twenty minutes late." },
+    { "term": "missing", "meaning": "少了；遺失的", "example": "My drink is missing." },
+    { "term": "wrong order", "meaning": "送錯餐", "example": "I think this is the wrong order." },
+    { "term": "coupon", "meaning": "優惠券", "example": "I have a coupon for 50 dollars off." },
+    { "term": "minimum order", "meaning": "最低消費", "example": "The minimum order is 200 dollars." },
+    { "term": "leave it at the door", "meaning": "放門口", "example": "Please leave it at the door." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "I'm too tired to cook. Let's order food.", "zh": "我太累了不想煮，叫外送吧。" },
+    { "speaker": "B", "en": "OK. I have a coupon, but the minimum order is 300.", "zh": "好。我有優惠券，但最低消費三百。" },
+    { "speaker": "A", "en": "Let's get pizza and two drinks then.", "zh": "那就點披薩跟兩杯飲料。" },
+    { "speaker": "B", "en": "Done. The app says it's on the way.", "zh": "點好了，App 說在路上了。" },
+    { "speaker": "A", "en": "It's here, but one drink is missing.", "zh": "送到了，可是少了一杯飲料。" },
+    { "speaker": "B", "en": "I'll report it in the app. They usually give a refund.", "zh": "我在 App 回報，他們通常會退款。" }
+  ],
+  "patterns": [
+    { "en": "I'm too ___ to ___.", "zh": "我太……而不能／不想……", "example": "I'm too busy to go out." },
+    { "en": "___ is missing.", "zh": "少了……", "example": "My fries are missing." }
+  ],
+  "questions": [
+    { "q": "Why do they order food?", "options": ["A is too tired to cook", "They have no food", "It's a holiday"], "answer": 0 },
+    { "q": "What is missing?", "options": ["The pizza", "One drink", "The coupon"], "answer": 1 }
+  ]
+}

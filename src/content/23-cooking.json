@@ -1,0 +1,33 @@
+{
+  "id": "cooking",
+  "title": "在家煮飯",
+  "level": "A2",
+  "words": [
+    { "term": "recipe", "meaning": "食譜", "example": "Can you share the recipe?" },
+    { "term": "ingredient", "meaning": "食材", "example": "We need five ingredients." },
+    { "term": "chop", "meaning": "切碎", "example": "Chop the onions first." },
+    { "term": "boil", "meaning": "煮沸；水煮", "example": "Boil the water for the noodles." },
+    { "term": "fry", "meaning": "煎；炸", "example": "Fry the eggs in a little oil." },
+    { "term": "stir", "meaning": "攪拌", "example": "Stir the soup slowly." },
+    { "term": "add", "meaning": "加入", "example": "Add some salt and pepper." },
+    { "term": "taste", "meaning": "嚐；味道", "example": "Can you taste it? Is it too salty?" },
+    { "term": "salty", "meaning": "鹹的", "example": "This soup is a little salty." },
+    { "term": "leftovers", "meaning": "剩菜", "example": "We can eat the leftovers tomorrow." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "What are you cooking? It smells great.", "zh": "你在煮什麼？好香。" },
+    { "speaker": "B", "en": "Fried rice. It's my mom's recipe.", "zh": "炒飯，是我媽的食譜。" },
+    { "speaker": "A", "en": "Can I help? I can chop the onions.", "zh": "要幫忙嗎？我可以切洋蔥。" },
+    { "speaker": "B", "en": "Sure. Then I'll fry the eggs and add the rice.", "zh": "好啊。然後我來煎蛋，再加飯進去。" },
+    { "speaker": "A", "en": "Here, taste it. Is it too salty?", "zh": "來，嚐嚐看。會太鹹嗎？" },
+    { "speaker": "B", "en": "It's perfect. And we can have the leftovers for lunch.", "zh": "剛好。剩的可以當午餐。" }
+  ],
+  "patterns": [
+    { "en": "First ___, then ___.", "zh": "先……，然後……", "example": "First boil the water, then add the noodles." },
+    { "en": "Is it too ___?", "zh": "會太……嗎？", "example": "Is it too spicy for you?" }
+  ],
+  "questions": [
+    { "q": "What is B cooking?", "options": ["Noodle soup", "Fried rice", "Curry"], "answer": 1 },
+    { "q": "What does A offer to do?", "options": ["Fry the eggs", "Chop the onions", "Wash the dishes"], "answer": 1 }
+  ]
+}

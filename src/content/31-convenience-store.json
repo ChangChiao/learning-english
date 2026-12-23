@@ -1,0 +1,33 @@
+{
+  "id": "convenience-store",
+  "title": "便利商店",
+  "level": "A2",
+  "words": [
+    { "term": "convenience store", "meaning": "便利商店", "example": "There's a convenience store on every corner." },
+    { "term": "heat up", "meaning": "加熱", "example": "Can you heat this up for me?" },
+    { "term": "microwave", "meaning": "微波爐", "example": "Put it in the microwave for one minute." },
+    { "term": "chopsticks", "meaning": "筷子", "example": "Do you need chopsticks?" },
+    { "term": "bag", "meaning": "袋子", "example": "Do you need a bag?" },
+    { "term": "loyalty points", "meaning": "集點", "example": "Do you want to use your loyalty points?" },
+    { "term": "pay a bill", "meaning": "繳費", "example": "You can pay your phone bill here." },
+    { "term": "pick up", "meaning": "取（貨）", "example": "I'm here to pick up a package." },
+    { "term": "change", "meaning": "零錢；找錢", "example": "Here's your change." },
+    { "term": "open 24 hours", "meaning": "二十四小時營業", "example": "This store is open 24 hours." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, can you heat up this lunch box?", "zh": "你好，這個便當可以幫我加熱嗎？" },
+    { "speaker": "B", "en": "Sure. Do you need chopsticks and a bag?", "zh": "好的。需要筷子和袋子嗎？" },
+    { "speaker": "A", "en": "Chopsticks, please. No bag. I'm also here to pick up a package.", "zh": "要筷子，不用袋子。我也要取貨。" },
+    { "speaker": "B", "en": "May I see your ID or the pickup code?", "zh": "可以給我看證件或取貨碼嗎？" },
+    { "speaker": "A", "en": "Here's the code. Can I pay my phone bill too?", "zh": "這是取貨碼。我也可以繳電話費嗎？" },
+    { "speaker": "B", "en": "Of course. That's 820 dollars in total. Here's your change.", "zh": "當然，總共八百二十元。這是找您的錢。" }
+  ],
+  "patterns": [
+    { "en": "Can you heat up ___?", "zh": "可以幫我加熱……嗎？", "example": "Can you heat up this rice ball?" },
+    { "en": "I'm here to ___.", "zh": "我來這裡是要……", "example": "I'm here to pay my bill." }
+  ],
+  "questions": [
+    { "q": "What does A NOT need?", "options": ["Chopsticks", "A bag", "The lunch box heated"], "answer": 1 },
+    { "q": "What bill does A pay?", "options": ["Water bill", "Phone bill", "Electric bill"], "answer": 1 }
+  ]
+}

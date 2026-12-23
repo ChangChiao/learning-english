@@ -1,0 +1,33 @@
+{
+  "id": "birthday",
+  "title": "慶生",
+  "level": "A2",
+  "words": [
+    { "term": "birthday party", "meaning": "生日派對", "example": "Are you coming to my birthday party?" },
+    { "term": "invite", "meaning": "邀請", "example": "I invited ten friends." },
+    { "term": "celebrate", "meaning": "慶祝", "example": "How do you want to celebrate?" },
+    { "term": "gift", "meaning": "禮物", "example": "I bought you a small gift." },
+    { "term": "surprise", "meaning": "驚喜", "example": "It's a surprise party, don't tell her!" },
+    { "term": "make a wish", "meaning": "許願", "example": "Close your eyes and make a wish." },
+    { "term": "blow out the candles", "meaning": "吹蠟燭", "example": "Blow out the candles!" },
+    { "term": "turn", "meaning": "（年齡）滿……歲", "example": "I'm turning thirty next week." },
+    { "term": "Happy birthday", "meaning": "生日快樂", "example": "Happy birthday! Here's your cake." },
+    { "term": "can't wait", "meaning": "等不及", "example": "I can't wait to see her face!" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Amy is turning thirty on Saturday.", "zh": "Amy 星期六滿三十歲。" },
+    { "speaker": "B", "en": "Let's have a surprise party for her!", "zh": "我們幫她辦個驚喜派對吧！" },
+    { "speaker": "A", "en": "Good idea. I'll invite her friends. Don't tell her!", "zh": "好主意，我來邀她的朋友，別跟她說！" },
+    { "speaker": "B", "en": "I'll get the cake. What gift should we buy?", "zh": "我去買蛋糕。我們要送什麼禮物？" },
+    { "speaker": "A", "en": "She loves music. Maybe new headphones?", "zh": "她喜歡音樂，或許送新耳機？" },
+    { "speaker": "B", "en": "Perfect. I can't wait to see her face!", "zh": "太完美了，等不及看她的表情！" }
+  ],
+  "patterns": [
+    { "en": "Let's ___ for ___!", "zh": "我們幫……辦／做……吧！", "example": "Let's make a card for him!" },
+    { "en": "I can't wait to ___.", "zh": "我等不及要……", "example": "I can't wait to open my gift." }
+  ],
+  "questions": [
+    { "q": "How old will Amy be?", "options": ["Twenty", "Thirty", "Forty"], "answer": 1 },
+    { "q": "What gift will they buy?", "options": ["A book", "Headphones", "A cake"], "answer": 1 }
+  ]
+}

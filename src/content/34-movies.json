@@ -1,0 +1,33 @@
+{
+  "id": "movies",
+  "title": "看電影",
+  "level": "A2",
+  "words": [
+    { "term": "movie theater", "meaning": "電影院", "example": "Let's meet at the movie theater." },
+    { "term": "showtime", "meaning": "放映時間", "example": "What are the showtimes tonight?" },
+    { "term": "ticket", "meaning": "票", "example": "Two tickets, please." },
+    { "term": "sold out", "meaning": "售完", "example": "The 7 p.m. show is sold out." },
+    { "term": "seat", "meaning": "座位", "example": "Can we sit in the middle seats?" },
+    { "term": "popcorn", "meaning": "爆米花", "example": "Let's get a large popcorn." },
+    { "term": "subtitles", "meaning": "字幕", "example": "Does it have Chinese subtitles?" },
+    { "term": "comedy", "meaning": "喜劇", "example": "I love watching comedies." },
+    { "term": "horror movie", "meaning": "恐怖片", "example": "I'm scared of horror movies." },
+    { "term": "boring", "meaning": "無聊的", "example": "The movie was a bit boring." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Do you want to see a movie tonight?", "zh": "今晚想看電影嗎？" },
+    { "speaker": "B", "en": "Sure. But no horror movies, please!", "zh": "好啊，但不要恐怖片！" },
+    { "speaker": "A", "en": "Ha, OK. There's a new comedy. The 7 p.m. show is sold out.", "zh": "哈，好。有一部新喜劇，七點場賣完了。" },
+    { "speaker": "B", "en": "What about the next showtime?", "zh": "下一場呢？" },
+    { "speaker": "A", "en": "9:15. I'll get two tickets in the middle seats.", "zh": "九點十五分。我買兩張中間的位子。" },
+    { "speaker": "B", "en": "Great. I'll buy the popcorn!", "zh": "太好了，我買爆米花！" }
+  ],
+  "patterns": [
+    { "en": "Do you want to ___ tonight?", "zh": "今晚想……嗎？", "example": "Do you want to have dinner tonight?" },
+    { "en": "What about ___?", "zh": "那……呢？", "example": "What about Saturday afternoon?" }
+  ],
+  "questions": [
+    { "q": "What kind of movie will they see?", "options": ["A horror movie", "A comedy", "An action movie"], "answer": 1 },
+    { "q": "What time is their show?", "options": ["7:00", "9:15", "9:50"], "answer": 1 }
+  ]
+}

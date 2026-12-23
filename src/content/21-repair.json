@@ -1,0 +1,33 @@
+{
+  "id": "repair",
+  "title": "東西壞了找人修",
+  "level": "A2",
+  "words": [
+    { "term": "broken", "meaning": "壞掉的", "example": "My washing machine is broken." },
+    { "term": "doesn't work", "meaning": "不能用", "example": "The air conditioner doesn't work." },
+    { "term": "leak", "meaning": "漏水", "example": "The kitchen sink is leaking." },
+    { "term": "fix", "meaning": "修理", "example": "Can you fix it today?" },
+    { "term": "repairman", "meaning": "修理工人", "example": "The repairman will come at three." },
+    { "term": "check", "meaning": "檢查", "example": "Let me check the light first." },
+    { "term": "replace", "meaning": "更換", "example": "We need to replace this part." },
+    { "term": "make a noise", "meaning": "發出噪音", "example": "The fridge makes a strange noise." },
+    { "term": "warranty", "meaning": "保固", "example": "Is it still under warranty?" },
+    { "term": "cost", "meaning": "花費", "example": "How much will it cost?" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, my air conditioner doesn't work.", "zh": "你好，我的冷氣壞了。" },
+    { "speaker": "B", "en": "What's the problem? Does it make a noise?", "zh": "什麼狀況？有發出聲音嗎？" },
+    { "speaker": "A", "en": "Yes, it makes a loud noise and it's leaking water.", "zh": "有，聲音很大，還會漏水。" },
+    { "speaker": "B", "en": "I can send a repairman tomorrow morning to check it.", "zh": "我明天早上可以派人去檢查。" },
+    { "speaker": "A", "en": "How much will it cost? Is it still under warranty?", "zh": "要多少錢？還在保固內嗎？" },
+    { "speaker": "B", "en": "If it's under warranty, the repair is free.", "zh": "如果還在保固內，維修免費。" }
+  ],
+  "patterns": [
+    { "en": "My ___ doesn't work.", "zh": "我的……壞了。", "example": "My phone charger doesn't work." },
+    { "en": "Can you ___ today?", "zh": "你今天可以……嗎？", "example": "Can you come and check it today?" }
+  ],
+  "questions": [
+    { "q": "What is broken?", "options": ["The fridge", "The air conditioner", "The washing machine"], "answer": 1 },
+    { "q": "When will the repairman come?", "options": ["Today", "Tomorrow morning", "Next week"], "answer": 1 }
+  ]
+}

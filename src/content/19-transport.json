@@ -1,0 +1,33 @@
+{
+  "id": "transport",
+  "title": "搭捷運公車",
+  "level": "A2",
+  "words": [
+    { "term": "MRT", "meaning": "捷運", "example": "I take the MRT to work." },
+    { "term": "bus stop", "meaning": "公車站", "example": "The bus stop is across the street." },
+    { "term": "line", "meaning": "（捷運）路線", "example": "Take the blue line to Taipei Main Station." },
+    { "term": "transfer", "meaning": "轉乘", "example": "You need to transfer at Zhongxiao Fuxing." },
+    { "term": "get off", "meaning": "下車", "example": "Get off at the next stop." },
+    { "term": "get on", "meaning": "上車", "example": "Get on the bus at the front door." },
+    { "term": "exit", "meaning": "出口", "example": "Take Exit 2 for the night market." },
+    { "term": "rush hour", "meaning": "尖峰時段", "example": "The MRT is crowded during rush hour." },
+    { "term": "top up", "meaning": "儲值", "example": "I need to top up my card." },
+    { "term": "miss the bus", "meaning": "錯過公車", "example": "Hurry, or we'll miss the bus!" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Excuse me, how do I get to Taipei 101 by MRT?", "zh": "不好意思，搭捷運怎麼去台北 101？" },
+    { "speaker": "B", "en": "Take the blue line and transfer to the red line.", "zh": "搭藍線，再轉紅線。" },
+    { "speaker": "A", "en": "Where should I transfer?", "zh": "在哪裡轉車？" },
+    { "speaker": "B", "en": "At Taipei Main Station. Then get off at Taipei 101.", "zh": "在台北車站，然後在台北 101 站下車。" },
+    { "speaker": "A", "en": "Which exit should I take?", "zh": "要從哪個出口出去？" },
+    { "speaker": "B", "en": "Exit 4. And top up your card first, it's almost empty.", "zh": "4 號出口。還有先儲值，你的卡快沒錢了。" }
+  ],
+  "patterns": [
+    { "en": "How do I get to ___ by ___?", "zh": "搭……怎麼去……？", "example": "How do I get to the zoo by bus?" },
+    { "en": "Get off at ___.", "zh": "在……下車。", "example": "Get off at the third stop." }
+  ],
+  "questions": [
+    { "q": "Where should A transfer?", "options": ["Taipei 101", "Taipei Main Station", "Zhongxiao Fuxing"], "answer": 1 },
+    { "q": "Which exit should A take?", "options": ["Exit 2", "Exit 3", "Exit 4"], "answer": 2 }
+  ]
+}

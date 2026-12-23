@@ -1,0 +1,33 @@
+{
+  "id": "haircut",
+  "title": "剪頭髮",
+  "level": "A2",
+  "words": [
+    { "term": "haircut", "meaning": "剪髮", "example": "I need a haircut." },
+    { "term": "hair salon", "meaning": "美髮院", "example": "I go to the hair salon every month." },
+    { "term": "trim", "meaning": "修剪", "example": "Just a trim, please." },
+    { "term": "bangs", "meaning": "瀏海", "example": "Can you cut my bangs a little shorter?" },
+    { "term": "short on the sides", "meaning": "兩邊短一點", "example": "Short on the sides, longer on top." },
+    { "term": "layers", "meaning": "層次", "example": "I'd like some layers." },
+    { "term": "dye", "meaning": "染髮", "example": "I want to dye my hair brown." },
+    { "term": "wash and blow-dry", "meaning": "洗髮加吹整", "example": "Wash and blow-dry is 300 dollars." },
+    { "term": "look", "meaning": "造型；看起來", "example": "I want a fresh look." },
+    { "term": "suit", "meaning": "適合（某人）", "example": "Short hair really suits you." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, I'd like a haircut. Do I need an appointment?", "zh": "你好，我想剪頭髮，需要預約嗎？" },
+    { "speaker": "B", "en": "No, you can sit here. What would you like?", "zh": "不用，請坐這裡。想剪什麼樣子？" },
+    { "speaker": "A", "en": "Short on the sides and just a trim on top.", "zh": "兩邊短一點，上面修一下就好。" },
+    { "speaker": "B", "en": "Sure. Do you want a wash and blow-dry too?", "zh": "好的。要洗髮加吹整嗎？" },
+    { "speaker": "A", "en": "Yes, please. How much is it all together?", "zh": "好。總共多少錢？" },
+    { "speaker": "B", "en": "Six hundred. I think this style will really suit you.", "zh": "六百元。我覺得這個造型很適合你。" }
+  ],
+  "patterns": [
+    { "en": "Can you make it ___?", "zh": "可以弄得……一點嗎？", "example": "Can you make it a little shorter?" },
+    { "en": "___ really suits you.", "zh": "……很適合你。", "example": "That color really suits you." }
+  ],
+  "questions": [
+    { "q": "What does A want on the sides?", "options": ["Longer", "Short", "Layers"], "answer": 1 },
+    { "q": "How much is it all together?", "options": ["300", "600", "900"], "answer": 1 }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "laundry",
+  "title": "洗衣服",
+  "level": "A2",
+  "words": [
+    { "term": "do the laundry", "meaning": "洗衣服", "example": "I do the laundry on Sundays." },
+    { "term": "washing machine", "meaning": "洗衣機", "example": "The washing machine is full." },
+    { "term": "dryer", "meaning": "烘衣機", "example": "Put the towels in the dryer." },
+    { "term": "detergent", "meaning": "洗衣精", "example": "We're out of detergent." },
+    { "term": "hang", "meaning": "晾；掛", "example": "I hang my shirts outside." },
+    { "term": "fold", "meaning": "折（衣服）", "example": "Can you help me fold the clothes?" },
+    { "term": "shrink", "meaning": "縮水", "example": "My sweater shrank in the dryer." },
+    { "term": "stain", "meaning": "污漬", "example": "There's a coffee stain on my shirt." },
+    { "term": "dry cleaning", "meaning": "乾洗", "example": "This suit needs dry cleaning." },
+    { "term": "laundromat", "meaning": "自助洗衣店", "example": "There's a laundromat near my home." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Oh no, there's a coffee stain on my white shirt.", "zh": "糟了，我的白襯衫沾到咖啡。" },
+    { "speaker": "B", "en": "Wash it soon, or the stain will stay.", "zh": "快點洗，不然污漬會洗不掉。" },
+    { "speaker": "A", "en": "Our washing machine is broken. I'll go to the laundromat.", "zh": "我們的洗衣機壞了，我去自助洗衣店。" },
+    { "speaker": "B", "en": "Don't put your sweater in the dryer. It will shrink.", "zh": "毛衣別放烘衣機，會縮水。" },
+    { "speaker": "A", "en": "Good point. I'll hang it at home.", "zh": "有道理，我回家晾。" },
+    { "speaker": "B", "en": "And take my suit for dry cleaning, please!", "zh": "順便幫我把西裝拿去乾洗！" }
+  ],
+  "patterns": [
+    { "en": "Don't ___, or it will ___.", "zh": "別……，不然會……", "example": "Don't wash it in hot water, or it will shrink." },
+    { "en": "We're out of ___.", "zh": "我們的……用完了。", "example": "We're out of detergent." }
+  ],
+  "questions": [
+    { "q": "Why is A going to the laundromat?", "options": ["The dryer is full", "The washing machine is broken", "It's cheaper"], "answer": 1 },
+    { "q": "What will happen to the sweater in the dryer?", "options": ["It will shrink", "It will get a stain", "It will be clean"], "answer": 0 }
+  ]
+}

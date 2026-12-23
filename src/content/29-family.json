@@ -1,0 +1,33 @@
+{
+  "id": "family",
+  "title": "介紹家人",
+  "level": "A2",
+  "words": [
+    { "term": "parents", "meaning": "父母", "example": "My parents live in Tainan." },
+    { "term": "siblings", "meaning": "兄弟姊妹", "example": "Do you have any siblings?" },
+    { "term": "older brother", "meaning": "哥哥", "example": "My older brother is a nurse." },
+    { "term": "younger sister", "meaning": "妹妹", "example": "My younger sister is in college." },
+    { "term": "only child", "meaning": "獨生子女", "example": "I'm an only child." },
+    { "term": "cousin", "meaning": "堂／表兄弟姊妹", "example": "My cousin lives in Canada." },
+    { "term": "grandparents", "meaning": "祖父母；外祖父母", "example": "I visit my grandparents every month." },
+    { "term": "married", "meaning": "已婚的", "example": "My brother got married last year." },
+    { "term": "get along", "meaning": "相處融洽", "example": "We get along very well." },
+    { "term": "look like", "meaning": "長得像", "example": "You look like your father." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Do you have any siblings?", "zh": "你有兄弟姊妹嗎？" },
+    { "speaker": "B", "en": "Yes, an older brother and a younger sister.", "zh": "有，一個哥哥和一個妹妹。" },
+    { "speaker": "A", "en": "Do you get along?", "zh": "你們感情好嗎？" },
+    { "speaker": "B", "en": "Yes, very well. My brother just got married.", "zh": "很好。我哥哥剛結婚。" },
+    { "speaker": "A", "en": "Nice! I'm an only child, but I have many cousins.", "zh": "真好！我是獨生子女，不過有很多表兄弟姊妹。" },
+    { "speaker": "B", "en": "Ha, in this photo you look like your mother.", "zh": "哈，這張照片裡你長得很像你媽媽。" }
+  ],
+  "patterns": [
+    { "en": "Do you have any ___?", "zh": "你有……嗎？", "example": "Do you have any kids?" },
+    { "en": "You look like ___.", "zh": "你長得像……", "example": "You look like your sister." }
+  ],
+  "questions": [
+    { "q": "How many siblings does B have?", "options": ["One", "Two", "None"], "answer": 1 },
+    { "q": "Who just got married?", "options": ["B's brother", "B's sister", "A's cousin"], "answer": 0 }
+  ]
+}

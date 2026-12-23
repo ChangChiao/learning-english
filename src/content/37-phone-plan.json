@@ -1,0 +1,33 @@
+{
+  "id": "phone-plan",
+  "title": "辦手機門號",
+  "level": "A2",
+  "words": [
+    { "term": "phone plan", "meaning": "手機資費方案", "example": "I want to change my phone plan." },
+    { "term": "SIM card", "meaning": "SIM 卡", "example": "Can I get a new SIM card?" },
+    { "term": "unlimited data", "meaning": "吃到飽的網路流量", "example": "Does this plan have unlimited data?" },
+    { "term": "per month", "meaning": "每月", "example": "It's 599 dollars per month." },
+    { "term": "contract", "meaning": "合約", "example": "The contract is for two years." },
+    { "term": "cancel", "meaning": "取消；解約", "example": "Can I cancel anytime?" },
+    { "term": "signal", "meaning": "訊號", "example": "The signal is weak in my office." },
+    { "term": "charger", "meaning": "充電器", "example": "I forgot my phone charger." },
+    { "term": "battery", "meaning": "電池；電量", "example": "My battery is almost dead." },
+    { "term": "upgrade", "meaning": "升級", "example": "I want to upgrade to a new phone." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, I want to change my phone plan.", "zh": "你好，我想換手機資費方案。" },
+    { "speaker": "B", "en": "Sure. This plan has unlimited data for 699 per month.", "zh": "好的。這個方案網路吃到飽，每月六百九十九。" },
+    { "speaker": "A", "en": "How long is the contract?", "zh": "合約多久？" },
+    { "speaker": "B", "en": "Two years. You can also upgrade to a new phone.", "zh": "兩年，你也可以升級新手機。" },
+    { "speaker": "A", "en": "Can I cancel before two years?", "zh": "兩年內可以解約嗎？" },
+    { "speaker": "B", "en": "Yes, but there's a fee.", "zh": "可以，但要付違約金。" }
+  ],
+  "patterns": [
+    { "en": "I want to change my ___.", "zh": "我想換……", "example": "I want to change my password." },
+    { "en": "Can I ___ before ___?", "zh": "……之前可以……嗎？", "example": "Can I check out before noon?" }
+  ],
+  "questions": [
+    { "q": "How much is the plan?", "options": ["599 per month", "699 per month", "799 per month"], "answer": 1 },
+    { "q": "How long is the contract?", "options": ["One year", "Two years", "Three years"], "answer": 1 }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "online-shopping",
+  "title": "網購與退貨",
+  "level": "A2",
+  "words": [
+    { "term": "online", "meaning": "網路上", "example": "I buy most things online." },
+    { "term": "add to cart", "meaning": "加入購物車", "example": "I added the shoes to my cart." },
+    { "term": "free shipping", "meaning": "免運費", "example": "Orders over 500 get free shipping." },
+    { "term": "review", "meaning": "評價", "example": "Read the reviews before you buy." },
+    { "term": "deliver", "meaning": "送貨", "example": "It will be delivered on Monday." },
+    { "term": "damaged", "meaning": "損壞的", "example": "The box arrived damaged." },
+    { "term": "return", "meaning": "退貨", "example": "I want to return this item." },
+    { "term": "exchange", "meaning": "換貨", "example": "Can I exchange it for a bigger size?" },
+    { "term": "customer service", "meaning": "客服", "example": "I contacted customer service." },
+    { "term": "within", "meaning": "在……之內", "example": "You can return it within seven days." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hello, customer service. How can I help?", "zh": "您好，這裡是客服，有什麼能幫忙？" },
+    { "speaker": "B", "en": "I bought a lamp online, but it arrived damaged.", "zh": "我在網路上買了檯燈，但送到時壞了。" },
+    { "speaker": "A", "en": "I'm sorry. Do you want to return it or exchange it?", "zh": "很抱歉。您想退貨還是換貨？" },
+    { "speaker": "B", "en": "I'd like to exchange it for a new one.", "zh": "我想換一個新的。" },
+    { "speaker": "A", "en": "No problem. We'll deliver a new one within three days.", "zh": "沒問題，三天內會送新的給您。" },
+    { "speaker": "B", "en": "Great. Do I have to pay for shipping?", "zh": "太好了。我需要付運費嗎？" },
+    { "speaker": "A", "en": "No, it's free shipping.", "zh": "不用，免運費。" }
+  ],
+  "patterns": [
+    { "en": "I bought ___, but ___.", "zh": "我買了……，但是……", "example": "I bought a shirt, but it's too small." },
+    { "en": "Can I exchange it for ___?", "zh": "可以換成……嗎？", "example": "Can I exchange it for a different color?" }
+  ],
+  "questions": [
+    { "q": "What's wrong with the lamp?", "options": ["It's the wrong color", "It arrived damaged", "It never arrived"], "answer": 1 },
+    { "q": "What does B want?", "options": ["A refund", "An exchange", "A coupon"], "answer": 1 }
+  ]
+}

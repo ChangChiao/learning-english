@@ -1,0 +1,33 @@
+{
+  "id": "renting",
+  "title": "租屋",
+  "level": "A2",
+  "words": [
+    { "term": "rent", "meaning": "租金；租", "example": "The rent is 15,000 a month." },
+    { "term": "landlord", "meaning": "房東", "example": "I need to call my landlord." },
+    { "term": "apartment", "meaning": "公寓", "example": "I'm looking for a small apartment." },
+    { "term": "deposit", "meaning": "押金", "example": "The deposit is two months' rent." },
+    { "term": "furnished", "meaning": "附家具的", "example": "Is the apartment furnished?" },
+    { "term": "utilities", "meaning": "水電瓦斯費", "example": "Are utilities included in the rent?" },
+    { "term": "lease", "meaning": "租約", "example": "The lease is for one year." },
+    { "term": "move in", "meaning": "搬進來", "example": "When can I move in?" },
+    { "term": "neighborhood", "meaning": "社區；附近一帶", "example": "The neighborhood is quiet and safe." },
+    { "term": "close to", "meaning": "離……很近", "example": "It's close to the MRT station." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, I'm calling about the apartment for rent.", "zh": "你好，我打來詢問出租的公寓。" },
+    { "speaker": "B", "en": "Sure. It's a one-bedroom, and it's fully furnished.", "zh": "好的，是一房，家具都有。" },
+    { "speaker": "A", "en": "How much is the rent? Are utilities included?", "zh": "租金多少？有含水電嗎？" },
+    { "speaker": "B", "en": "It's 15,000 a month. Utilities are not included.", "zh": "一個月一萬五，不含水電。" },
+    { "speaker": "A", "en": "Is it close to the MRT?", "zh": "離捷運近嗎？" },
+    { "speaker": "B", "en": "Yes, five minutes on foot. You can move in next month.", "zh": "近，走路五分鐘。下個月就可以搬進來。" }
+  ],
+  "patterns": [
+    { "en": "Is ___ included in the rent?", "zh": "租金有包含……嗎？", "example": "Is internet included in the rent?" },
+    { "en": "When can I ___?", "zh": "我什麼時候可以……？", "example": "When can I see the apartment?" }
+  ],
+  "questions": [
+    { "q": "How much is the rent?", "options": ["5,000 a month", "15,000 a month", "50,000 a month"], "answer": 1 },
+    { "q": "Are utilities included?", "options": ["Yes", "No", "Only water"], "answer": 1 }
+  ]
+}

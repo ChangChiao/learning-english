@@ -1,0 +1,33 @@
+{
+  "id": "gym",
+  "title": "健身房",
+  "level": "A2",
+  "words": [
+    { "term": "membership", "meaning": "會員資格", "example": "How much is a monthly membership?" },
+    { "term": "work out", "meaning": "健身；運動", "example": "I work out three times a week." },
+    { "term": "treadmill", "meaning": "跑步機", "example": "I run on the treadmill for twenty minutes." },
+    { "term": "lift weights", "meaning": "舉重；重訓", "example": "I lift weights on Mondays." },
+    { "term": "personal trainer", "meaning": "私人教練", "example": "I want to try a personal trainer." },
+    { "term": "locker", "meaning": "置物櫃", "example": "You can leave your bag in the locker." },
+    { "term": "stretch", "meaning": "伸展", "example": "Don't forget to stretch after running." },
+    { "term": "in shape", "meaning": "身材好；體態健康", "example": "I want to get in shape this year." },
+    { "term": "sweat", "meaning": "流汗", "example": "I sweat a lot when I exercise." },
+    { "term": "sore", "meaning": "痠痛的", "example": "My legs are sore today." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, I'd like to know about your membership.", "zh": "你好，我想了解你們的會員方案。" },
+    { "speaker": "B", "en": "It's 1,200 dollars a month. Do you work out often?", "zh": "一個月一千二。你常運動嗎？" },
+    { "speaker": "A", "en": "Not really. I want to get in shape.", "zh": "不太常，我想把身體練好。" },
+    { "speaker": "B", "en": "You can try a personal trainer for your first week.", "zh": "第一週可以試試私人教練。" },
+    { "speaker": "A", "en": "Great. Where can I leave my bag?", "zh": "太好了。包包可以放哪？" },
+    { "speaker": "B", "en": "There are lockers next to the treadmills.", "zh": "跑步機旁邊有置物櫃。" }
+  ],
+  "patterns": [
+    { "en": "I want to get ___.", "zh": "我想變得……", "example": "I want to get stronger." },
+    { "en": "I ___ times a week.", "zh": "我一週……次", "example": "I go swimming two times a week." }
+  ],
+  "questions": [
+    { "q": "How much is the membership?", "options": ["1,200 a month", "2,100 a month", "1,200 a year"], "answer": 0 },
+    { "q": "Where are the lockers?", "options": ["At the front desk", "Next to the treadmills", "In the shower room"], "answer": 1 }
+  ]
+}

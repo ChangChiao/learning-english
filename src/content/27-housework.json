@@ -1,0 +1,33 @@
+{
+  "id": "housework",
+  "title": "做家事",
+  "level": "A2",
+  "words": [
+    { "term": "housework", "meaning": "家事", "example": "We share the housework." },
+    { "term": "vacuum", "meaning": "吸地板", "example": "I vacuum the floor every weekend." },
+    { "term": "mop", "meaning": "拖地", "example": "Can you mop the kitchen floor?" },
+    { "term": "do the dishes", "meaning": "洗碗", "example": "It's your turn to do the dishes." },
+    { "term": "take out the trash", "meaning": "倒垃圾", "example": "Don't forget to take out the trash." },
+    { "term": "make the bed", "meaning": "整理床鋪", "example": "I make the bed every morning." },
+    { "term": "tidy up", "meaning": "整理；收拾", "example": "Let's tidy up the living room." },
+    { "term": "messy", "meaning": "凌亂的", "example": "My desk is so messy." },
+    { "term": "dust", "meaning": "灰塵；除塵", "example": "There's dust on the shelf." },
+    { "term": "your turn", "meaning": "輪到你", "example": "It's your turn to cook." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "The living room is so messy. Let's tidy up.", "zh": "客廳好亂，我們來收拾吧。" },
+    { "speaker": "B", "en": "OK. I'll vacuum, and you can mop the floor.", "zh": "好，我吸地，你拖地。" },
+    { "speaker": "A", "en": "Fine. Whose turn is it to do the dishes?", "zh": "好。今天輪到誰洗碗？" },
+    { "speaker": "B", "en": "It's your turn. I did them yesterday.", "zh": "輪到你，我昨天洗過了。" },
+    { "speaker": "A", "en": "OK. Can you take out the trash tonight?", "zh": "好吧。你今晚可以倒垃圾嗎？" },
+    { "speaker": "B", "en": "Sure. The truck comes at eight.", "zh": "沒問題，垃圾車八點來。" }
+  ],
+  "patterns": [
+    { "en": "It's your turn to ___.", "zh": "輪到你……了。", "example": "It's your turn to clean the bathroom." },
+    { "en": "I'll ___, and you can ___.", "zh": "我來……，你可以……", "example": "I'll cook, and you can wash the dishes." }
+  ],
+  "questions": [
+    { "q": "What will B do?", "options": ["Mop the floor", "Vacuum", "Do the dishes"], "answer": 1 },
+    { "q": "Who did the dishes yesterday?", "options": ["A", "B", "Nobody"], "answer": 1 }
+  ]
+}
