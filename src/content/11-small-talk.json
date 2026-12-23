@@ -1,0 +1,27 @@
+{
+  "id": "small-talk",
+  "title": "閒聊",
+  "level": "A2",
+  "words": [
+    { "term": "how's it going", "meaning": "最近好嗎", "example": "Hey, how's it going?" },
+    { "term": "weekend", "meaning": "週末", "example": "How was your weekend?" },
+    { "term": "weather", "meaning": "天氣", "example": "The weather is so nice today." },
+    { "term": "busy", "meaning": "忙碌的", "example": "I've been really busy this week." },
+    { "term": "sounds fun", "meaning": "聽起來很好玩", "example": "A beach trip? Sounds fun!" },
+    { "term": "plan", "meaning": "計畫", "example": "Do you have any plans tonight?" },
+    { "term": "catch up", "meaning": "敘舊；聊近況", "example": "Let's get coffee and catch up." },
+    { "term": "see you around", "meaning": "回頭見", "example": "I have to go. See you around!" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hey Joe, how's it going?", "zh": "嘿 Joe，最近好嗎？" },
+    { "speaker": "B", "en": "Pretty good, but I've been busy. How was your weekend?", "zh": "還不錯，不過有點忙。你週末過得如何？" },
+    { "speaker": "A", "en": "Great! I went to the beach. The weather was perfect.", "zh": "很棒！我去了海邊，天氣超好。" },
+    { "speaker": "B", "en": "Sounds fun. Any plans for this weekend?", "zh": "聽起來很好玩。這週末有什麼計畫嗎？" },
+    { "speaker": "A", "en": "Not yet. Let's get coffee and catch up.", "zh": "還沒有。我們去喝咖啡聊聊近況吧。" },
+    { "speaker": "B", "en": "Sure! See you around.", "zh": "好啊！回頭見。" }
+  ],
+  "questions": [
+    { "q": "Where did A go last weekend?", "options": ["The mountains", "The beach", "A café"], "answer": 1 },
+    { "q": "What do they plan to do?", "options": ["Get coffee", "Watch a movie", "Go hiking"], "answer": 0 }
+  ]
+}

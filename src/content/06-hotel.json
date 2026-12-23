@@ -1,0 +1,27 @@
+{
+  "id": "hotel",
+  "title": "飯店入住",
+  "level": "A2",
+  "words": [
+    { "term": "book a room", "meaning": "訂房", "example": "I booked a room for three nights." },
+    { "term": "single room", "meaning": "單人房", "example": "I'd like a single room, please." },
+    { "term": "breakfast included", "meaning": "含早餐", "example": "Is breakfast included?" },
+    { "term": "key card", "meaning": "房卡", "example": "Here is your key card." },
+    { "term": "check out", "meaning": "退房", "example": "What time is check-out?" },
+    { "term": "front desk", "meaning": "櫃檯", "example": "Please call the front desk if you need anything." },
+    { "term": "Wi-Fi password", "meaning": "Wi-Fi 密碼", "example": "What's the Wi-Fi password?" },
+    { "term": "towel", "meaning": "毛巾", "example": "Could I have an extra towel?" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hello, I booked a single room for two nights.", "zh": "你好，我訂了一間單人房，住兩晚。" },
+    { "speaker": "B", "en": "May I have your name, please?", "zh": "請問您的大名？" },
+    { "speaker": "A", "en": "Joe Chang. Is breakfast included?", "zh": "Joe Chang。有含早餐嗎？" },
+    { "speaker": "B", "en": "Yes, from seven to ten on the second floor.", "zh": "有，七點到十點在二樓。" },
+    { "speaker": "B", "en": "Here is your key card. Check-out is at eleven.", "zh": "這是您的房卡，退房時間是十一點。" },
+    { "speaker": "A", "en": "Thanks. What's the Wi-Fi password?", "zh": "謝謝。Wi-Fi 密碼是什麼？" }
+  ],
+  "questions": [
+    { "q": "How many nights will A stay?", "options": ["One", "Two", "Three"], "answer": 1 },
+    { "q": "What time is check-out?", "options": ["Ten", "Eleven", "Twelve"], "answer": 1 }
+  ]
+}

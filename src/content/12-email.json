@@ -1,0 +1,27 @@
+{
+  "id": "email",
+  "title": "Email 用語",
+  "level": "A2",
+  "words": [
+    { "term": "I hope this email finds you well", "meaning": "希望您一切安好（信件開頭）", "example": "Hi Amy, I hope this email finds you well." },
+    { "term": "I'm writing to", "meaning": "我寫信是為了……", "example": "I'm writing to ask about the meeting." },
+    { "term": "attached", "meaning": "附件中的", "example": "Please see the attached file." },
+    { "term": "let me know", "meaning": "請告訴我", "example": "Please let me know if you have any questions." },
+    { "term": "as soon as possible", "meaning": "盡快", "example": "Please reply as soon as possible." },
+    { "term": "look forward to", "meaning": "期待", "example": "I look forward to hearing from you." },
+    { "term": "Best regards", "meaning": "敬祝順心（信件結尾）", "example": "Best regards, Joe" },
+    { "term": "reply", "meaning": "回覆", "example": "Thank you for your quick reply." }
+  ],
+  "dialogue": [
+    { "speaker": "Email", "en": "Hi Amy, I hope this email finds you well.", "zh": "Amy 你好，希望你一切安好。" },
+    { "speaker": "Email", "en": "I'm writing to send you the report for this month.", "zh": "我寫信是要寄給你這個月的報告。" },
+    { "speaker": "Email", "en": "Please see the attached file.", "zh": "請參考附件。" },
+    { "speaker": "Email", "en": "Let me know if you have any questions.", "zh": "如果有任何問題請告訴我。" },
+    { "speaker": "Email", "en": "I look forward to your reply.", "zh": "期待你的回覆。" },
+    { "speaker": "Email", "en": "Best regards, Joe", "zh": "敬祝順心，Joe" }
+  ],
+  "questions": [
+    { "q": "Why is Joe writing?", "options": ["To ask for a meeting", "To send a report", "To say thank you"], "answer": 1 },
+    { "q": "Where is the report?", "options": ["In the attached file", "On the website", "In the next email"], "answer": 0 }
+  ]
+}

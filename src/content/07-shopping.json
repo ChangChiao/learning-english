@@ -1,0 +1,28 @@
+{
+  "id": "shopping",
+  "title": "購物",
+  "level": "A2",
+  "words": [
+    { "term": "just looking", "meaning": "只是看看", "example": "No thanks, I'm just looking." },
+    { "term": "try on", "meaning": "試穿", "example": "Can I try this on?" },
+    { "term": "fitting room", "meaning": "試衣間", "example": "Where is the fitting room?" },
+    { "term": "size", "meaning": "尺寸", "example": "Do you have this in a bigger size?" },
+    { "term": "how much", "meaning": "多少錢", "example": "How much is this jacket?" },
+    { "term": "on sale", "meaning": "特價中", "example": "These shoes are on sale." },
+    { "term": "discount", "meaning": "折扣", "example": "Is there a discount for two?" },
+    { "term": "refund", "meaning": "退款", "example": "Can I get a refund if it doesn't fit?" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, can I help you?", "zh": "嗨，需要幫忙嗎？" },
+    { "speaker": "B", "en": "Yes. How much is this jacket?", "zh": "是的，這件外套多少錢？" },
+    { "speaker": "A", "en": "It's on sale today. Only forty dollars.", "zh": "今天特價，只要四十元。" },
+    { "speaker": "B", "en": "Can I try it on? Do you have a medium?", "zh": "可以試穿嗎？有 M 號嗎？" },
+    { "speaker": "A", "en": "Sure. The fitting room is over there.", "zh": "當然，試衣間在那邊。" },
+    { "speaker": "B", "en": "Can I get a refund if it doesn't fit?", "zh": "如果不合身可以退款嗎？" },
+    { "speaker": "A", "en": "Yes, within seven days with the receipt.", "zh": "可以，七天內憑收據。" }
+  ],
+  "questions": [
+    { "q": "How much is the jacket?", "options": ["Fourteen dollars", "Forty dollars", "Fifty dollars"], "answer": 1 },
+    { "q": "How many days does B have to get a refund?", "options": ["Three", "Seven", "Ten"], "answer": 1 }
+  ]
+}

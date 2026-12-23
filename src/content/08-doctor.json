@@ -1,0 +1,27 @@
+{
+  "id": "doctor",
+  "title": "看醫生",
+  "level": "A2",
+  "words": [
+    { "term": "appointment", "meaning": "預約（門診）", "example": "I'd like to make an appointment." },
+    { "term": "headache", "meaning": "頭痛", "example": "I have a bad headache." },
+    { "term": "fever", "meaning": "發燒", "example": "I've had a fever since yesterday." },
+    { "term": "sore throat", "meaning": "喉嚨痛", "example": "I have a sore throat." },
+    { "term": "cough", "meaning": "咳嗽", "example": "My cough is getting worse." },
+    { "term": "medicine", "meaning": "藥", "example": "Take this medicine after meals." },
+    { "term": "twice a day", "meaning": "一天兩次", "example": "Take one pill twice a day." },
+    { "term": "get some rest", "meaning": "多休息", "example": "You should get some rest." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "What seems to be the problem?", "zh": "哪裡不舒服？" },
+    { "speaker": "B", "en": "I have a sore throat and a headache.", "zh": "我喉嚨痛，也頭痛。" },
+    { "speaker": "A", "en": "Do you have a fever?", "zh": "有發燒嗎？" },
+    { "speaker": "B", "en": "Yes, since last night. I also have a cough.", "zh": "有，從昨晚開始，也有咳嗽。" },
+    { "speaker": "A", "en": "It's a cold. Take this medicine twice a day.", "zh": "是感冒。這個藥一天吃兩次。" },
+    { "speaker": "A", "en": "Drink lots of water and get some rest.", "zh": "多喝水，多休息。" }
+  ],
+  "questions": [
+    { "q": "When did B's fever start?", "options": ["This morning", "Last night", "Two days ago"], "answer": 1 },
+    { "q": "How often should B take the medicine?", "options": ["Once a day", "Twice a day", "Three times a day"], "answer": 1 }
+  ]
+}

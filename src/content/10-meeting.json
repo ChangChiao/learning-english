@@ -1,0 +1,27 @@
+{
+  "id": "meeting",
+  "title": "工作會議",
+  "level": "A2",
+  "words": [
+    { "term": "agenda", "meaning": "議程", "example": "Let's look at today's agenda." },
+    { "term": "deadline", "meaning": "截止期限", "example": "The deadline is next Friday." },
+    { "term": "update", "meaning": "最新進度", "example": "Can you give us an update?" },
+    { "term": "on track", "meaning": "進度正常", "example": "The project is on track." },
+    { "term": "behind schedule", "meaning": "進度落後", "example": "We are a little behind schedule." },
+    { "term": "I agree", "meaning": "我同意", "example": "I agree with your idea." },
+    { "term": "follow up", "meaning": "後續追蹤", "example": "I'll follow up by email." },
+    { "term": "any questions", "meaning": "有任何問題嗎", "example": "Any questions before we finish?" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Let's start. First on the agenda is the new app.", "zh": "我們開始吧，第一項議程是新 App。" },
+    { "speaker": "A", "en": "Joe, can you give us an update?", "zh": "Joe，可以報告一下進度嗎？" },
+    { "speaker": "B", "en": "Sure. We are a little behind schedule.", "zh": "好的，我們進度有點落後。" },
+    { "speaker": "B", "en": "We need two more days to finish testing.", "zh": "還需要兩天完成測試。" },
+    { "speaker": "A", "en": "OK. The deadline is next Friday, so that's fine.", "zh": "好，截止日是下週五，所以沒問題。" },
+    { "speaker": "B", "en": "I'll follow up by email tomorrow.", "zh": "我明天會寄信追蹤。" }
+  ],
+  "questions": [
+    { "q": "How is the project going?", "options": ["On track", "A little behind schedule", "Finished"], "answer": 1 },
+    { "q": "When is the deadline?", "options": ["Tomorrow", "This Friday", "Next Friday"], "answer": 2 }
+  ]
+}

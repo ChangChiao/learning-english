@@ -1,0 +1,27 @@
+{
+  "id": "restaurant",
+  "title": "餐廳用餐",
+  "level": "A2",
+  "words": [
+    { "term": "reservation", "meaning": "訂位", "example": "I have a reservation for two at seven." },
+    { "term": "menu", "meaning": "菜單", "example": "Could we see the menu, please?" },
+    { "term": "recommend", "meaning": "推薦", "example": "What do you recommend?" },
+    { "term": "spicy", "meaning": "辣的", "example": "Is this dish spicy?" },
+    { "term": "allergic to", "meaning": "對……過敏", "example": "I'm allergic to peanuts." },
+    { "term": "the bill", "meaning": "帳單", "example": "Can we have the bill, please?" },
+    { "term": "split the bill", "meaning": "分開付帳", "example": "Can we split the bill?" },
+    { "term": "tip", "meaning": "小費", "example": "Is the tip included?" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Good evening. Do you have a reservation?", "zh": "晚安，請問有訂位嗎？" },
+    { "speaker": "B", "en": "Yes, a table for two under Chang.", "zh": "有，兩位，訂位名字是 Chang。" },
+    { "speaker": "A", "en": "Here's the menu. Today's special is grilled fish.", "zh": "這是菜單，今日特餐是烤魚。" },
+    { "speaker": "B", "en": "What do you recommend? I don't like spicy food.", "zh": "你推薦什麼？我不喜歡吃辣。" },
+    { "speaker": "A", "en": "The chicken pasta is very popular, and it's not spicy.", "zh": "雞肉義大利麵很受歡迎，而且不辣。" },
+    { "speaker": "B", "en": "Great, I'll have that. And can we have the bill later?", "zh": "好，我點那個。等一下可以給我們帳單嗎？" }
+  ],
+  "questions": [
+    { "q": "How many people are at the table?", "options": ["One", "Two", "Four"], "answer": 1 },
+    { "q": "What does B order?", "options": ["Grilled fish", "Chicken pasta", "Beef soup"], "answer": 1 }
+  ]
+}

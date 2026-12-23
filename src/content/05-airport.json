@@ -1,0 +1,27 @@
+{
+  "id": "airport",
+  "title": "機場",
+  "level": "A2",
+  "words": [
+    { "term": "check in", "meaning": "報到；辦理登機", "example": "Where can I check in for my flight?" },
+    { "term": "passport", "meaning": "護照", "example": "May I see your passport, please?" },
+    { "term": "boarding pass", "meaning": "登機證", "example": "Here is your boarding pass." },
+    { "term": "gate", "meaning": "登機門", "example": "Your flight leaves from gate 12." },
+    { "term": "aisle seat", "meaning": "靠走道的座位", "example": "Can I have an aisle seat?" },
+    { "term": "luggage", "meaning": "行李", "example": "How many pieces of luggage do you have?" },
+    { "term": "delayed", "meaning": "延誤的", "example": "Our flight is delayed by one hour." },
+    { "term": "carry-on", "meaning": "隨身行李", "example": "This bag is my carry-on." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Good morning. Can I see your passport, please?", "zh": "早安，請出示您的護照。" },
+    { "speaker": "B", "en": "Here you are. Can I have an aisle seat?", "zh": "在這裡。可以給我靠走道的位子嗎？" },
+    { "speaker": "A", "en": "Sure. Do you have any luggage to check in?", "zh": "沒問題。有要托運的行李嗎？" },
+    { "speaker": "B", "en": "Just one suitcase. This small bag is my carry-on.", "zh": "只有一個行李箱，這個小包是隨身行李。" },
+    { "speaker": "A", "en": "Here's your boarding pass. Your gate is 12.", "zh": "這是您的登機證，登機門是 12 號。" },
+    { "speaker": "A", "en": "Please note the flight is delayed by thirty minutes.", "zh": "請注意，班機延誤三十分鐘。" }
+  ],
+  "questions": [
+    { "q": "What seat does B want?", "options": ["Window seat", "Aisle seat", "Middle seat"], "answer": 1 },
+    { "q": "How long is the delay?", "options": ["Thirty minutes", "One hour", "Two hours"], "answer": 0 }
+  ]
+}

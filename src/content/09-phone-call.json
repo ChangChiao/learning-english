@@ -1,0 +1,27 @@
+{
+  "id": "phone-call",
+  "title": "講電話",
+  "level": "A2",
+  "words": [
+    { "term": "speaking", "meaning": "（電話中）我就是", "example": "Hello, Joe speaking." },
+    { "term": "hold on", "meaning": "請稍等", "example": "Hold on, please." },
+    { "term": "call back", "meaning": "回電", "example": "Can you call me back later?" },
+    { "term": "leave a message", "meaning": "留言", "example": "Would you like to leave a message?" },
+    { "term": "available", "meaning": "有空的", "example": "He's not available right now." },
+    { "term": "speak up", "meaning": "說大聲一點", "example": "Sorry, could you speak up?" },
+    { "term": "bad connection", "meaning": "收訊不好", "example": "Sorry, we have a bad connection." },
+    { "term": "phone number", "meaning": "電話號碼", "example": "What's your phone number?" }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hello, this is Joe. May I speak to Ms. Lee?", "zh": "你好，我是 Joe，請問 Lee 小姐在嗎？" },
+    { "speaker": "B", "en": "Hold on, please. Sorry, she's not available right now.", "zh": "請稍等。抱歉，她現在不方便接電話。" },
+    { "speaker": "B", "en": "Would you like to leave a message?", "zh": "需要留言嗎？" },
+    { "speaker": "A", "en": "Yes, please ask her to call me back.", "zh": "好，請她回電給我。" },
+    { "speaker": "B", "en": "Sure. What's your phone number?", "zh": "好的，您的電話號碼是？" },
+    { "speaker": "A", "en": "It's 0912 345 678. Thank you.", "zh": "0912 345 678，謝謝。" }
+  ],
+  "questions": [
+    { "q": "Who does Joe want to speak to?", "options": ["Mr. Lee", "Ms. Lee", "Ms. Lin"], "answer": 1 },
+    { "q": "What does Joe ask for?", "options": ["A meeting", "A call back", "An email"], "answer": 1 }
+  ]
+}
