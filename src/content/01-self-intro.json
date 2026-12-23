@@ -1,0 +1,27 @@
+{
+  "id": "self-intro",
+  "title": "自我介紹",
+  "level": "A2",
+  "words": [
+    { "term": "introduce", "meaning": "介紹", "example": "Let me introduce myself." },
+    { "term": "come from", "meaning": "來自", "example": "I come from Taiwan." },
+    { "term": "work as", "meaning": "擔任（職業）", "example": "I work as an engineer." },
+    { "term": "hobby", "meaning": "嗜好", "example": "My hobby is hiking." },
+    { "term": "free time", "meaning": "空閒時間", "example": "What do you do in your free time?" },
+    { "term": "nice to meet you", "meaning": "很高興認識你", "example": "Hi, I'm Joe. Nice to meet you." },
+    { "term": "be interested in", "meaning": "對……有興趣", "example": "I'm interested in music." },
+    { "term": "live in", "meaning": "住在", "example": "I live in Taipei with my family." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, I'm Amy. Nice to meet you.", "zh": "嗨，我是 Amy，很高興認識你。" },
+    { "speaker": "B", "en": "Nice to meet you too. I'm Joe. I come from Taiwan.", "zh": "我也很高興認識你。我是 Joe，我來自台灣。" },
+    { "speaker": "A", "en": "What do you do?", "zh": "你做什麼工作？" },
+    { "speaker": "B", "en": "I work as an engineer. How about you?", "zh": "我是工程師。你呢？" },
+    { "speaker": "A", "en": "I'm a teacher. What do you do in your free time?", "zh": "我是老師。你空閒時間都做什麼？" },
+    { "speaker": "B", "en": "I like hiking. I'm also interested in music.", "zh": "我喜歡爬山，也對音樂有興趣。" }
+  ],
+  "questions": [
+    { "q": "What is Joe's job?", "options": ["Teacher", "Engineer", "Doctor"], "answer": 1 },
+    { "q": "What does Joe like to do?", "options": ["Swimming", "Cooking", "Hiking"], "answer": 2 }
+  ]
+}

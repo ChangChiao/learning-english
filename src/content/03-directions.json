@@ -1,0 +1,27 @@
+{
+  "id": "directions",
+  "title": "問路",
+  "level": "A2",
+  "words": [
+    { "term": "excuse me", "meaning": "不好意思（引起注意）", "example": "Excuse me, where is the station?" },
+    { "term": "go straight", "meaning": "直走", "example": "Go straight for two blocks." },
+    { "term": "turn left", "meaning": "左轉", "example": "Turn left at the corner." },
+    { "term": "corner", "meaning": "轉角", "example": "The bank is on the corner." },
+    { "term": "next to", "meaning": "在……旁邊", "example": "It's next to the post office." },
+    { "term": "across from", "meaning": "在……對面", "example": "The park is across from the hotel." },
+    { "term": "far", "meaning": "遠的", "example": "Is it far from here?" },
+    { "term": "on foot", "meaning": "步行", "example": "It takes ten minutes on foot." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Excuse me, how do I get to the train station?", "zh": "不好意思，請問火車站怎麼走？" },
+    { "speaker": "B", "en": "Go straight and turn left at the corner.", "zh": "直走，然後在轉角左轉。" },
+    { "speaker": "A", "en": "Is it far from here?", "zh": "離這裡遠嗎？" },
+    { "speaker": "B", "en": "Not really. It's about ten minutes on foot.", "zh": "不太遠，走路大約十分鐘。" },
+    { "speaker": "B", "en": "It's across from a big hotel.", "zh": "它在一間大飯店的對面。" },
+    { "speaker": "A", "en": "Thank you so much!", "zh": "非常感謝！" }
+  ],
+  "questions": [
+    { "q": "Where should A turn left?", "options": ["At the hotel", "At the corner", "At the station"], "answer": 1 },
+    { "q": "How long does it take on foot?", "options": ["Five minutes", "Ten minutes", "Twenty minutes"], "answer": 1 }
+  ]
+}

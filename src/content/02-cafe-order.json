@@ -1,0 +1,28 @@
+{
+  "id": "cafe-order",
+  "title": "咖啡廳點餐",
+  "level": "A2",
+  "words": [
+    { "term": "order", "meaning": "點餐；訂購", "example": "Are you ready to order?" },
+    { "term": "to go", "meaning": "外帶", "example": "Can I get a latte to go?" },
+    { "term": "for here", "meaning": "內用", "example": "Is that for here or to go?" },
+    { "term": "medium", "meaning": "中杯；中等的", "example": "A medium coffee, please." },
+    { "term": "receipt", "meaning": "收據", "example": "Can I have the receipt, please?" },
+    { "term": "pay by card", "meaning": "刷卡付款", "example": "Can I pay by card?" },
+    { "term": "anything else", "meaning": "還需要什麼嗎", "example": "Anything else for you?" },
+    { "term": "less sugar", "meaning": "少糖", "example": "Iced tea with less sugar, please." }
+  ],
+  "dialogue": [
+    { "speaker": "A", "en": "Hi, what can I get for you?", "zh": "嗨，請問要點什麼？" },
+    { "speaker": "B", "en": "Can I get a medium latte, please?", "zh": "我要一杯中杯拿鐵。" },
+    { "speaker": "A", "en": "Sure. For here or to go?", "zh": "好的，內用還是外帶？" },
+    { "speaker": "B", "en": "To go, please.", "zh": "外帶，謝謝。" },
+    { "speaker": "A", "en": "Anything else?", "zh": "還需要什麼嗎？" },
+    { "speaker": "B", "en": "No, that's all. Can I pay by card?", "zh": "不用了，這樣就好。可以刷卡嗎？" },
+    { "speaker": "A", "en": "Of course. Here's your receipt.", "zh": "當然可以，這是您的收據。" }
+  ],
+  "questions": [
+    { "q": "What size is the latte?", "options": ["Small", "Medium", "Large"], "answer": 1 },
+    { "q": "How does B pay?", "options": ["By card", "With cash", "By phone"], "answer": 0 }
+  ]
+}

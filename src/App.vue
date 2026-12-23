@@ -1,0 +1,97 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { type Grade, newCard, review, streak, today } from './srs'
+import { buildSession, speak, state, type Step } from './store'
+
+const view = ref<'home' | 'session' | 'done'>('home')
+const steps = ref<Step[]>([])
+const i = ref(0)
+const revealed = ref(false)
+
+const step = computed(() => steps.value[i.value])
+const doneToday = computed(() => !!state.log[today()])
+const days = computed(() => streak(state.log, today()))
+
+function start() {
+  steps.value = buildSession()
+  i.value = 0
+  revealed.value = false
+  view.value = steps.value.length ? 'session' : 'done'
+  if (step.value) speak(step.value.item.term)
+  if (!steps.value.length) state.log[today()] = true
+}
+
+function next(g?: Grade) {
+  const { kind, item } = step.value
+  const t = today()
+  state.cards[item.id] = kind === 'new' ? newCard(t) : review(state.cards[item.id], g!, t)
+  i.value++
+  revealed.value = false
+  if (i.value < steps.value.length) return speak(step.value.item.term)
+  state.log[t] = true
+  view.value = 'done'
+}
+</script>
+
+<template>
+  <main>
+    <section v-if="view === 'home'" class="center">
+      <p class="streak">🔥 {{ days }} 天</p>
+      <p class="muted">{{ doneToday ? '今天已完成，想多練也可以' : '今天還沒練習' }}</p>
+      <button class="primary" @click="start">{{ doneToday ? '再練一次' : '開始今日學習' }}</button>
+    </section>
+
+    <section v-else-if="view === 'session' && step" class="card">
+      <p class="muted">
+        {{ step.kind === 'review' ? '複習' : '新單字' }} · {{ step.item.scenario }} · {{ i + 1 }}/{{ steps.length }}
+      </p>
+      <h1>
+        {{ step.item.term }}
+        <button class="icon" aria-label="播放發音" @click="speak(step.item.term)">🔊</button>
+      </h1>
+
+      <template v-if="step.kind === 'new' || revealed">
+        <p class="meaning">{{ step.item.meaning }}</p>
+        <p class="example">
+          {{ step.item.example }}
+          <button class="icon" aria-label="播放例句" @click="speak(step.item.example)">🔊</button>
+        </p>
+      </template>
+
+      <div class="actions">
+        <button v-if="step.kind === 'new'" class="primary" @click="next()">記住了，下一個</button>
+        <button v-else-if="!revealed" class="primary" @click="revealed = true">顯示答案</button>
+        <template v-else>
+          <button class="bad" @click="next(0)">忘記</button>
+          <button @click="next(1)">模糊</button>
+          <button class="good" @click="next(2)">記得</button>
+        </template>
+      </div>
+    </section>
+
+    <section v-else class="center">
+      <p class="streak">🎉 今日完成</p>
+      <p class="muted">連續 {{ days }} 天，明天見！</p>
+      <button @click="view = 'home'">回首頁</button>
+    </section>
+  </main>
+</template>
+
+<style>
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f5f2; color: #222; }
+main { max-width: 480px; margin: 0 auto; padding: 24px 16px; min-height: 100dvh; box-sizing: border-box; display: flex; }
+section { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.center { align-items: center; justify-content: center; text-align: center; }
+.streak { font-size: 2.5rem; margin: 0; }
+.muted { color: #777; margin: 0; }
+h1 { font-size: 2.2rem; margin: 24px 0 0; display: flex; align-items: center; gap: 8px; }
+.meaning { font-size: 1.4rem; margin: 0; }
+.example { color: #444; margin: 0; }
+.actions { margin-top: auto; display: flex; gap: 8px; }
+.actions button { flex: 1; }
+button { font: inherit; padding: 14px 20px; border: 1px solid #ccc; border-radius: 12px; background: #fff; cursor: pointer; }
+button.primary { background: #2f6fed; color: #fff; border-color: #2f6fed; }
+button.good { background: #2e9d5b; color: #fff; border-color: #2e9d5b; }
+button.bad { background: #d9534f; color: #fff; border-color: #d9534f; }
+button.icon { border: none; background: none; padding: 4px; font-size: 1.2rem; }
+</style>
