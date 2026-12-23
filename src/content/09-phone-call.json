@@ -20,6 +20,10 @@
     { "speaker": "B", "en": "Sure. What's your phone number?", "zh": "好的，您的電話號碼是？" },
     { "speaker": "A", "en": "It's 0912 345 678. Thank you.", "zh": "0912 345 678，謝謝。" }
   ],
+  "patterns": [
+    { "en": "May I speak to ___?", "zh": "請問……在嗎？", "example": "May I speak to Mr. Wang?" },
+    { "en": "Could you ask him / her to ___?", "zh": "可以請他／她……嗎？", "example": "Could you ask her to email me?" }
+  ],
   "questions": [
     { "q": "Who does Joe want to speak to?", "options": ["Mr. Lee", "Ms. Lee", "Ms. Lin"], "answer": 1 },
     { "q": "What does Joe ask for?", "options": ["A meeting", "A call back", "An email"], "answer": 1 }

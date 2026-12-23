@@ -21,6 +21,10 @@
     { "speaker": "B", "en": "Can I get a refund if it doesn't fit?", "zh": "如果不合身可以退款嗎？" },
     { "speaker": "A", "en": "Yes, within seven days with the receipt.", "zh": "可以，七天內憑收據。" }
   ],
+  "patterns": [
+    { "en": "How much is / are ___?", "zh": "……多少錢？", "example": "How much are these socks?" },
+    { "en": "Do you have this in ___?", "zh": "這個有……的嗎？", "example": "Do you have this in black?" }
+  ],
   "questions": [
     { "q": "How much is the jacket?", "options": ["Fourteen dollars", "Forty dollars", "Fifty dollars"], "answer": 1 },
     { "q": "How many days does B have to get a refund?", "options": ["Three", "Seven", "Ten"], "answer": 1 }

@@ -20,6 +20,10 @@
     { "speaker": "B", "en": "Here is your key card. Check-out is at eleven.", "zh": "這是您的房卡，退房時間是十一點。" },
     { "speaker": "A", "en": "Thanks. What's the Wi-Fi password?", "zh": "謝謝。Wi-Fi 密碼是什麼？" }
   ],
+  "patterns": [
+    { "en": "Is ___ included?", "zh": "有包含……嗎？", "example": "Is parking included?" },
+    { "en": "Could I have an extra ___?", "zh": "可以多給我一個……嗎？", "example": "Could I have an extra pillow?" }
+  ],
   "questions": [
     { "q": "How many nights will A stay?", "options": ["One", "Two", "Three"], "answer": 1 },
     { "q": "What time is check-out?", "options": ["Ten", "Eleven", "Twelve"], "answer": 1 }

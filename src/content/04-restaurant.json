@@ -20,6 +20,10 @@
     { "speaker": "A", "en": "The chicken pasta is very popular, and it's not spicy.", "zh": "雞肉義大利麵很受歡迎，而且不辣。" },
     { "speaker": "B", "en": "Great, I'll have that. And can we have the bill later?", "zh": "好，我點那個。等一下可以給我們帳單嗎？" }
   ],
+  "patterns": [
+    { "en": "I'll have ___.", "zh": "我要點……", "example": "I'll have the beef noodles." },
+    { "en": "I'm allergic to ___.", "zh": "我對……過敏。", "example": "I'm allergic to shrimp." }
+  ],
   "questions": [
     { "q": "How many people are at the table?", "options": ["One", "Two", "Four"], "answer": 1 },
     { "q": "What does B order?", "options": ["Grilled fish", "Chicken pasta", "Beef soup"], "answer": 1 }

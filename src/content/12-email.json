@@ -20,6 +20,10 @@
     { "speaker": "Email", "en": "I look forward to your reply.", "zh": "期待你的回覆。" },
     { "speaker": "Email", "en": "Best regards, Joe", "zh": "敬祝順心，Joe" }
   ],
+  "patterns": [
+    { "en": "I'm writing to ___.", "zh": "我寫信是為了……", "example": "I'm writing to confirm our meeting." },
+    { "en": "Please let me know if ___.", "zh": "如果……請告訴我。", "example": "Please let me know if the time works for you." }
+  ],
   "questions": [
     { "q": "Why is Joe writing?", "options": ["To ask for a meeting", "To send a report", "To say thank you"], "answer": 1 },
     { "q": "Where is the report?", "options": ["In the attached file", "On the website", "In the next email"], "answer": 0 }

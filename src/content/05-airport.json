@@ -20,6 +20,10 @@
     { "speaker": "A", "en": "Here's your boarding pass. Your gate is 12.", "zh": "這是您的登機證，登機門是 12 號。" },
     { "speaker": "A", "en": "Please note the flight is delayed by thirty minutes.", "zh": "請注意，班機延誤三十分鐘。" }
   ],
+  "patterns": [
+    { "en": "Can I have ___ seat?", "zh": "可以給我……座位嗎？", "example": "Can I have a window seat?" },
+    { "en": "My flight is delayed by ___.", "zh": "我的班機延誤了……", "example": "My flight is delayed by two hours." }
+  ],
   "questions": [
     { "q": "What seat does B want?", "options": ["Window seat", "Aisle seat", "Middle seat"], "answer": 1 },
     { "q": "How long is the delay?", "options": ["Thirty minutes", "One hour", "Two hours"], "answer": 0 }

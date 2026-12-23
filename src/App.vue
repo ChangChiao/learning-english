@@ -11,6 +11,8 @@ const revealed = ref(false)
 const step = computed(() => steps.value[i.value])
 const doneToday = computed(() => !!state.log[today()])
 const days = computed(() => streak(state.log, today()))
+// 今天學到新字的情境，結束時複習它們的句型
+const patterns = computed(() => [...new Set(steps.value.filter((s) => s.kind === 'new').map((s) => s.item.scenario))].flatMap((s) => s.patterns))
 
 function start() {
   steps.value = buildSession()
@@ -43,7 +45,7 @@ function next(g?: Grade) {
 
     <section v-else-if="view === 'session' && step" class="card">
       <p class="muted">
-        {{ step.kind === 'review' ? '複習' : '新單字' }} · {{ step.item.scenario }} · {{ i + 1 }}/{{ steps.length }}
+        {{ step.kind === 'review' ? '複習' : '新單字' }} · {{ step.item.scenario.title }} · {{ i + 1 }}/{{ steps.length }}
       </p>
       <h1>
         {{ step.item.term }}
@@ -72,6 +74,12 @@ function next(g?: Grade) {
     <section v-else class="center">
       <p class="streak">🎉 今日完成</p>
       <p class="muted">連續 {{ days }} 天，明天見！</p>
+      <ul v-if="patterns.length" class="patterns">
+        <li v-for="p in patterns" :key="p.en">
+          <strong>{{ p.en }}</strong> {{ p.zh }}
+          <span class="example">{{ p.example }} <button class="icon" aria-label="播放句型例句" @click="speak(p.example)">🔊</button></span>
+        </li>
+      </ul>
       <button @click="view = 'home'">回首頁</button>
     </section>
   </main>
@@ -93,5 +101,7 @@ button { font: inherit; padding: 14px 20px; border: 1px solid #ccc; border-radiu
 button.primary { background: #2f6fed; color: #fff; border-color: #2f6fed; }
 button.good { background: #2e9d5b; color: #fff; border-color: #2e9d5b; }
 button.bad { background: #d9534f; color: #fff; border-color: #d9534f; }
+.patterns { list-style: none; padding: 0; margin: 8px 0; text-align: left; display: flex; flex-direction: column; gap: 10px; }
+.patterns .example { display: block; }
 button.icon { border: none; background: none; padding: 4px; font-size: 1.2rem; }
 </style>

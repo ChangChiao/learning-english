@@ -21,6 +21,10 @@
     { "speaker": "B", "en": "No, that's all. Can I pay by card?", "zh": "不用了，這樣就好。可以刷卡嗎？" },
     { "speaker": "A", "en": "Of course. Here's your receipt.", "zh": "當然可以，這是您的收據。" }
   ],
+  "patterns": [
+    { "en": "Can I get ___, please?", "zh": "可以給我……嗎？", "example": "Can I get a black coffee, please?" },
+    { "en": "Is that ___ or ___?", "zh": "是……還是……？", "example": "Is that hot or iced?" }
+  ],
   "questions": [
     { "q": "What size is the latte?", "options": ["Small", "Medium", "Large"], "answer": 1 },
     { "q": "How does B pay?", "options": ["By card", "With cash", "By phone"], "answer": 0 }

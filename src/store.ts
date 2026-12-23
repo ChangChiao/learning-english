@@ -8,9 +8,10 @@ export type Scenario = {
   level: string
   words: Word[]
   dialogue: { speaker: string; en: string; zh: string }[]
+  patterns: { en: string; zh: string; example: string }[]
   questions: { q: string; options: string[]; answer: number }[]
 }
-export type Item = Word & { id: string; scenario: string }
+export type Item = Word & { id: string; scenario: Scenario }
 
 const MAX_REVIEW = 8 // 漏幾天也不會積壓，每天固定上限
 const NEW_PER_DAY = 3
@@ -18,7 +19,7 @@ const NEW_PER_DAY = 3
 // 檔名前綴（01-、02-…）決定情境順序，學完一個自動換下一個
 const files = import.meta.glob<Scenario>('./content/*.json', { eager: true, import: 'default' })
 export const scenarios = Object.keys(files).sort().map((k) => files[k])
-const items: Item[] = scenarios.flatMap((s) => s.words.map((w) => ({ ...w, id: `${s.id}:${w.term}`, scenario: s.title })))
+const items: Item[] = scenarios.flatMap((s) => s.words.map((w) => ({ ...w, id: `${s.id}:${w.term}`, scenario: s })))
 const byId = new Map(items.map((i) => [i.id, i]))
 
 // ponytail: 先存 localStorage，W2 換成 Supabase 同步

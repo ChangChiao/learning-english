@@ -20,6 +20,10 @@
     { "speaker": "B", "en": "It's across from a big hotel.", "zh": "它在一間大飯店的對面。" },
     { "speaker": "A", "en": "Thank you so much!", "zh": "非常感謝！" }
   ],
+  "patterns": [
+    { "en": "How do I get to ___?", "zh": "……要怎麼去？", "example": "How do I get to the museum?" },
+    { "en": "It's next to / across from ___.", "zh": "它在……旁邊／對面。", "example": "It's next to the bank." }
+  ],
   "questions": [
     { "q": "Where should A turn left?", "options": ["At the hotel", "At the corner", "At the station"], "answer": 1 },
     { "q": "How long does it take on foot?", "options": ["Five minutes", "Ten minutes", "Twenty minutes"], "answer": 1 }

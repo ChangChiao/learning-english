@@ -20,6 +20,10 @@
     { "speaker": "A", "en": "It's a cold. Take this medicine twice a day.", "zh": "是感冒。這個藥一天吃兩次。" },
     { "speaker": "A", "en": "Drink lots of water and get some rest.", "zh": "多喝水，多休息。" }
   ],
+  "patterns": [
+    { "en": "I have a ___.", "zh": "我有……（症狀）", "example": "I have a stomachache." },
+    { "en": "I've had ___ since ___.", "zh": "我從……開始就……", "example": "I've had a cough since Monday." }
+  ],
   "questions": [
     { "q": "When did B's fever start?", "options": ["This morning", "Last night", "Two days ago"], "answer": 1 },
     { "q": "How often should B take the medicine?", "options": ["Once a day", "Twice a day", "Three times a day"], "answer": 1 }

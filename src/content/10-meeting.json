@@ -20,6 +20,10 @@
     { "speaker": "A", "en": "OK. The deadline is next Friday, so that's fine.", "zh": "好，截止日是下週五，所以沒問題。" },
     { "speaker": "B", "en": "I'll follow up by email tomorrow.", "zh": "我明天會寄信追蹤。" }
   ],
+  "patterns": [
+    { "en": "Can you give us an update on ___?", "zh": "可以報告一下……的進度嗎？", "example": "Can you give us an update on the website?" },
+    { "en": "I'll ___ by ___.", "zh": "我會在……之前……", "example": "I'll send the file by Friday." }
+  ],
   "questions": [
     { "q": "How is the project going?", "options": ["On track", "A little behind schedule", "Finished"], "answer": 1 },
     { "q": "When is the deadline?", "options": ["Tomorrow", "This Friday", "Next Friday"], "answer": 2 }

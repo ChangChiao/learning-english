@@ -20,6 +20,10 @@
     { "speaker": "A", "en": "I'm a teacher. What do you do in your free time?", "zh": "我是老師。你空閒時間都做什麼？" },
     { "speaker": "B", "en": "I like hiking. I'm also interested in music.", "zh": "我喜歡爬山，也對音樂有興趣。" }
   ],
+  "patterns": [
+    { "en": "I work as ___.", "zh": "我的工作是……", "example": "I work as a designer." },
+    { "en": "In my free time, I like to ___.", "zh": "空閒時我喜歡……", "example": "In my free time, I like to read." }
+  ],
   "questions": [
     { "q": "What is Joe's job?", "options": ["Teacher", "Engineer", "Doctor"], "answer": 1 },
     { "q": "What does Joe like to do?", "options": ["Swimming", "Cooking", "Hiking"], "answer": 2 }

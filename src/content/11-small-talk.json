@@ -20,6 +20,10 @@
     { "speaker": "A", "en": "Not yet. Let's get coffee and catch up.", "zh": "還沒有。我們去喝咖啡聊聊近況吧。" },
     { "speaker": "B", "en": "Sure! See you around.", "zh": "好啊！回頭見。" }
   ],
+  "patterns": [
+    { "en": "How was your ___?", "zh": "你的……過得如何？", "example": "How was your trip?" },
+    { "en": "Do you have any plans for ___?", "zh": "……有什麼計畫嗎？", "example": "Do you have any plans for tonight?" }
+  ],
   "questions": [
     { "q": "Where did A go last weekend?", "options": ["The mountains", "The beach", "A café"], "answer": 1 },
     { "q": "What do they plan to do?", "options": ["Get coffee", "Watch a movie", "Go hiking"], "answer": 0 }
