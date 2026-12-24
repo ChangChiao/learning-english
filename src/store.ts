@@ -27,7 +27,9 @@ const KEY = 'learning-english:v1'
 export const state = reactive<State>(JSON.parse(localStorage.getItem(KEY) ?? 'null') ?? { cards: {}, log: {} })
 watch(state, (s) => localStorage.setItem(KEY, JSON.stringify(s)), { deep: true })
 
-export type Step = { kind: 'review' | 'new'; item: Item }
+export type Question = Scenario['questions'][number]
+export type ItemStep = { kind: 'review' | 'new'; item: Item }
+export type Step = ItemStep | { kind: 'listen'; scenario: Scenario; question: Question }
 
 export function buildSession(): Step[] {
   const t = today()
@@ -35,18 +37,35 @@ export function buildSession(): Step[] {
     .filter(([id, c]) => c.due <= t && byId.has(id))
     .sort((a, b) => a[1].due.localeCompare(b[1].due))
     .slice(0, MAX_REVIEW)
-    .map(([id]): Step => ({ kind: 'review', item: byId.get(id)! }))
+    .map(([id]): ItemStep => ({ kind: 'review', item: byId.get(id)! }))
   const fresh = items
     .filter((i) => !state.cards[i.id])
     .slice(0, NEW_PER_DAY)
-    .map((item): Step => ({ kind: 'new', item }))
-  return [...due, ...fresh]
+    .map((item): ItemStep => ({ kind: 'new', item }))
+  // 聽力：用今天新字的情境（新字學完就用複習的情境），隨機一題
+  const scenario = (fresh[0] ?? due[0])?.item.scenario
+  const listen: Step[] = scenario
+    ? [{ kind: 'listen', scenario, question: scenario.questions[Math.floor(Math.random() * scenario.questions.length)] }]
+    : []
+  return [...due, ...fresh, ...listen]
 }
 
-export function speak(text: string) {
-  speechSynthesis.cancel()
+function utter(text: string, rate: number, pitch = 1) {
   const u = new SpeechSynthesisUtterance(text)
   u.lang = 'en-US'
-  u.rate = 0.9
+  u.rate = rate
+  u.pitch = pitch
   speechSynthesis.speak(u)
+}
+
+export function speak(text: string, rate = 0.9) {
+  speechSynthesis.cancel()
+  utter(text, rate)
+}
+
+// 整段對話排進佇列連續播放；不同角色用不同音高區分
+export function playDialogue(lines: Scenario['dialogue'], rate: number) {
+  speechSynthesis.cancel()
+  const speakers = [...new Set(lines.map((l) => l.speaker))]
+  for (const l of lines) utter(l.en, rate, [1, 1.3][speakers.indexOf(l.speaker) % 2])
 }

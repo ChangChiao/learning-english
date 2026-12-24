@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { type Grade, newCard, review, streak, today } from './srs'
-import { buildSession, speak, state, type Step } from './store'
+import { buildSession, type ItemStep, speak, state, type Step } from './store'
+import Listen from './Listen.vue'
 import { signIn, signOut, supabase, syncError, user } from './sync'
 import { disablePush, enablePush, pushError, pushOn, pushSupported, remindAt } from './push'
 
@@ -20,28 +21,38 @@ async function login() {
 }
 
 const step = computed(() => steps.value[i.value])
+const card = computed(() => (step.value?.kind === 'listen' ? undefined : (step.value as ItemStep | undefined)))
 const doneToday = computed(() => !!state.log[today()])
 const days = computed(() => streak(state.log, today()))
 // 今天學到新字的情境，結束時複習它們的句型
-const patterns = computed(() => [...new Set(steps.value.filter((s) => s.kind === 'new').map((s) => s.item.scenario))].flatMap((s) => s.patterns))
+const patterns = computed(() => [...new Set(steps.value.flatMap((s) => (s.kind === 'new' ? [s.item.scenario] : [])))].flatMap((s) => s.patterns))
 
 function start() {
   steps.value = buildSession()
   i.value = 0
   revealed.value = false
   view.value = steps.value.length ? 'session' : 'done'
-  if (step.value) speak(step.value.item.term)
   if (!steps.value.length) state.log[today()] = true
+  sayTerm()
 }
 
-function next(g?: Grade) {
-  const { kind, item } = step.value
+function sayTerm() {
+  if (step.value && step.value.kind !== 'listen') speak(step.value.item.term)
+}
+
+function grade(g?: Grade) {
+  const s = step.value
+  if (s.kind === 'listen') return
   const t = today()
-  state.cards[item.id] = { ...(kind === 'new' ? newCard(t) : review(state.cards[item.id], g!, t)), at: Date.now() }
+  state.cards[s.item.id] = { ...(s.kind === 'new' ? newCard(t) : review(state.cards[s.item.id], g!, t)), at: Date.now() }
+  advance()
+}
+
+function advance() {
   i.value++
   revealed.value = false
-  if (i.value < steps.value.length) return speak(step.value.item.term)
-  state.log[t] = true
+  if (i.value < steps.value.length) return sayTerm()
+  state.log[today()] = true
   view.value = 'done'
 }
 </script>
@@ -78,30 +89,34 @@ function next(g?: Grade) {
       </footer>
     </section>
 
-    <section v-else-if="view === 'session' && step" class="card">
+    <section v-else-if="view === 'session' && step?.kind === 'listen'" class="card">
+      <Listen :key="i" :scenario="step.scenario" :question="step.question" @done="advance" />
+    </section>
+
+    <section v-else-if="view === 'session' && card" class="card">
       <p class="muted">
-        {{ step.kind === 'review' ? '複習' : '新單字' }} · {{ step.item.scenario.title }} · {{ i + 1 }}/{{ steps.length }}
+        {{ card.kind === 'review' ? '複習' : '新單字' }} · {{ card.item.scenario.title }} · {{ i + 1 }}/{{ steps.length }}
       </p>
       <h1>
-        {{ step.item.term }}
-        <button class="icon" aria-label="播放發音" @click="speak(step.item.term)">🔊</button>
+        {{ card.item.term }}
+        <button class="icon" aria-label="播放發音" @click="speak(card.item.term)">🔊</button>
       </h1>
 
-      <template v-if="step.kind === 'new' || revealed">
-        <p class="meaning">{{ step.item.meaning }}</p>
+      <template v-if="card.kind === 'new' || revealed">
+        <p class="meaning">{{ card.item.meaning }}</p>
         <p class="example">
-          {{ step.item.example }}
-          <button class="icon" aria-label="播放例句" @click="speak(step.item.example)">🔊</button>
+          {{ card.item.example }}
+          <button class="icon" aria-label="播放例句" @click="speak(card.item.example)">🔊</button>
         </p>
       </template>
 
       <div class="actions">
-        <button v-if="step.kind === 'new'" class="primary" @click="next()">記住了，下一個</button>
+        <button v-if="card.kind === 'new'" class="primary" @click="grade()">記住了，下一個</button>
         <button v-else-if="!revealed" class="primary" @click="revealed = true">顯示答案</button>
         <template v-else>
-          <button class="bad" @click="next(0)">忘記</button>
-          <button @click="next(1)">模糊</button>
-          <button class="good" @click="next(2)">記得</button>
+          <button class="bad" @click="grade(0)">忘記</button>
+          <button @click="grade(1)">模糊</button>
+          <button class="good" @click="grade(2)">記得</button>
         </template>
       </div>
     </section>
