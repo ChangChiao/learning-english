@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { type Grade, newCard, review, streakInfo, today } from './srs'
-import { buildScenarioSession, buildSession, type ItemStep, speak, state, type Step } from './store'
+import { buildScenarioSession, buildSession, type ItemStep, NEW_PER_DAY_COUNT, remainingNew, speak, state, type Step } from './store'
 import Listen from './Listen.vue'
 import Speak from './Speak.vue'
 import Calendar from './Calendar.vue'
@@ -27,6 +27,8 @@ async function login() {
 const step = computed(() => steps.value[i.value])
 const card = computed(() => (step.value?.kind === 'new' || step.value?.kind === 'review' ? (step.value as ItemStep) : undefined))
 const doneToday = computed(() => !!state.log[today()])
+// 新字剩不到兩週的量就提醒準備下一批內容
+const left = computed(() => remainingNew())
 const myCount = computed(() => Object.values(state.words!).filter((w) => !w.deleted).length)
 const info = computed(() => streakInfo(state.log, today()))
 const days = computed(() => info.value.streak)
@@ -69,6 +71,8 @@ function advance() {
     <section v-if="view === 'home'" class="center">
       <p class="streak">🔥 {{ days }} 天</p>
       <p class="muted">{{ doneToday ? '今天已完成，想多練也可以' : '今天還沒練習' }}</p>
+      <p v-if="left === 0" class="notice">🎉 內建情境的新字都學完了！現在每天是複習和聽說練習，新內容請找 Claude 產生下一批情境。</p>
+      <p v-else-if="left <= NEW_PER_DAY_COUNT * 14" class="notice">📦 新字只剩 {{ left }} 個（約 {{ Math.ceil(left / NEW_PER_DAY_COUNT) }} 天），該請 Claude 準備下一批情境了。</p>
       <p v-if="info.cards" class="muted">🧊 補救卡 × {{ info.cards }}（漏掉一天會自動用掉）</p>
       <button class="primary" @click="start()">{{ doneToday ? '再練一次' : '開始今日學習' }}</button>
       <button v-if="!doneToday" class="link" @click="start(true)">只有 1 分鐘？迷你模式（只複習）</button>
@@ -184,6 +188,7 @@ button.bad { background: #d9534f; color: #fff; border-color: #d9534f; }
 .sync input { font: inherit; padding: 12px; border: 1px solid #ccc; border-radius: 12px; }
 .error { color: #d9534f; }
 .more { display: flex; gap: 8px; }
+.notice { background: #fff; border-radius: 12px; padding: 12px 16px; margin: 0; font-size: 0.95rem; }
 .remind { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 .remind input { font: inherit; padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
 button.link { border: none; background: none; padding: 4px 8px; text-decoration: underline; }

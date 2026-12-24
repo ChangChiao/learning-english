@@ -54,11 +54,17 @@ export function buildSession(mini = false): Step[] {
     .filter((i) => !state.cards[i.id])
     .slice(0, NEW_PER_DAY)
     .map((item): ItemStep => ({ kind: 'new', item }))
-  if (mini) return due.length ? due : fresh
+  // 新字用完又沒有要複習的那天，隨機挑一個情境練聽說，不會變成 0 步直接打卡
+  const any = () => practice(scenarios[Math.floor(Math.random() * scenarios.length)])
+  if (mini) return due.length ? due : fresh.length ? fresh : any()
   // 聽力和跟讀：用今天新字的情境，新字學完就用複習字的情境
   const scenario = [...fresh, ...due].find((s) => s.item.scenario.dialogue.length)?.item.scenario
-  return [...due, ...fresh, ...(scenario ? practice(scenario) : [])]
+  return [...due, ...fresh, ...(scenario ? practice(scenario) : any())]
 }
+
+// 內建情境還剩幾個新字沒學
+export const remainingNew = () => items.filter((i) => !state.cards[i.id]).length
+export const NEW_PER_DAY_COUNT = NEW_PER_DAY
 
 // 聽力一題 + 跟讀 2 句（排除有數字的句子，電話號碼之類辨識難比對）
 function practice(scenario: Scenario): Step[] {
