@@ -1,0 +1,36 @@
+// 由 pg_cron 每 15 分鐘呼叫；重複呼叫也安全（last_sent 擋住同一天第二次）
+import { createClient } from 'npm:@supabase/supabase-js@2'
+import webpush from 'npm:web-push@3'
+import { due, type Log, streakBefore } from './due.ts'
+
+webpush.setVapidDetails('https://learning-english-one-swart.vercel.app', Deno.env.get('VAPID_PUBLIC_KEY')!, Deno.env.get('VAPID_PRIVATE_KEY')!)
+const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+
+Deno.serve(async () => {
+  const [{ data: subs, error: e1 }, { data: progress, error: e2 }] = await Promise.all([
+    db.from('push_subscriptions').select('*'),
+    db.from('progress').select('user_id, data'),
+  ])
+  if (e1 || e2) return new Response((e1 ?? e2)!.message, { status: 500 })
+  const logs = new Map(progress!.map((p) => [p.user_id, (p.data?.log ?? {}) as Log]))
+  let sent = 0
+
+  for (const sub of subs!) {
+    const log = logs.get(sub.user_id) ?? {}
+    const date = due(sub, log, new Date())
+    if (!date) continue
+    const streak = streakBefore(log, date)
+    const body = streak ? `🔥 已經連續 ${streak} 天，今天還沒練，花 5 分鐘別斷了！` : '今天還沒練習，花 5 分鐘就好！'
+    try {
+      await webpush.sendNotification(sub.subscription, JSON.stringify({ title: '每日英文', body }))
+      await db.from('push_subscriptions').update({ last_sent: date }).eq('endpoint', sub.endpoint)
+      sent++
+    } catch (e) {
+      const status = (e as { statusCode?: number }).statusCode
+      // 訂閱已失效（解除安裝、清除資料）就刪掉
+      if (status === 404 || status === 410) await db.from('push_subscriptions').delete().eq('endpoint', sub.endpoint)
+      else console.error(status, e)
+    }
+  }
+  return Response.json({ checked: subs!.length, sent })
+})

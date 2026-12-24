@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { type Grade, newCard, review, streak, today } from './srs'
 import { buildSession, speak, state, type Step } from './store'
 import { signIn, signOut, supabase, syncError, user } from './sync'
+import { disablePush, enablePush, pushError, pushOn, pushSupported, remindAt } from './push'
 
 const view = ref<'home' | 'session' | 'done'>('home')
 const steps = ref<Step[]>([])
@@ -57,6 +58,15 @@ function next(g?: Grade) {
           <span>☁️ 已同步：{{ user.email?.replace('@example.com', '') }}</span>
           <button class="link" @click="signOut">登出</button>
           <p v-if="syncError" class="error">同步失敗：{{ syncError }}</p>
+          <div class="remind">
+            <template v-if="pushSupported">
+              <label>每日提醒 <input v-model="remindAt" type="time" /></label>
+              <button @click="enablePush">{{ pushOn ? '更新時間' : '開啟提醒' }}</button>
+              <button v-if="pushOn" class="link" @click="disablePush">關閉</button>
+            </template>
+            <p v-else class="muted">iPhone 請從主畫面的 App 打開，才能設定提醒</p>
+            <p v-if="pushError" class="error">{{ pushError }}</p>
+          </div>
         </template>
         <form v-else @submit.prevent="login">
           <span>登入以跨裝置同步</span>
@@ -132,6 +142,8 @@ button.bad { background: #d9534f; color: #fff; border-color: #d9534f; }
 .sync form { display: flex; flex-direction: column; gap: 8px; }
 .sync input { font: inherit; padding: 12px; border: 1px solid #ccc; border-radius: 12px; }
 .error { color: #d9534f; }
+.remind { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.remind input { font: inherit; padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
 button.link { border: none; background: none; padding: 4px 8px; text-decoration: underline; }
 button.icon { border: none; background: none; padding: 4px; font-size: 1.2rem; }
 </style>
