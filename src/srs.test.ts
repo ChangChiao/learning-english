@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { addDays, newCard, review, streak } from './srs'
+import { addDays, merge, newCard, review, streak } from './srs'
 
 test('addDays crosses month/year', () => {
   expect(addDays('2026-12-31', 1)).toBe('2027-01-01')
@@ -27,4 +27,15 @@ test('streak', () => {
   expect(streak(log, '2026-12-22')).toBe(2)
   expect(streak(log, '2026-12-23')).toBe(2) // 今天還沒練，不算斷
   expect(streak(log, '2026-12-24')).toBe(0)
+})
+
+test('merge keeps newer card per word and unions log', () => {
+  const old = { ...newCard('2026-12-23'), at: 1 }
+  const fresh = { ...review(old, 2, '2026-12-24'), at: 2 }
+  const phone = { cards: { a: fresh, b: old }, log: { '2026-12-24': true as const } }
+  const laptop = { cards: { a: old, c: old }, log: { '2026-12-23': true as const } }
+  const m = merge(laptop, phone)
+  expect(m.cards).toEqual({ a: fresh, b: old, c: old })
+  expect(Object.keys(m.log).sort()).toEqual(['2026-12-23', '2026-12-24'])
+  expect(merge(phone, laptop).cards.a).toBe(fresh)
 })

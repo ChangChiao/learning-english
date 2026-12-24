@@ -2,11 +2,19 @@
 import { computed, ref } from 'vue'
 import { type Grade, newCard, review, streak, today } from './srs'
 import { buildSession, speak, state, type Step } from './store'
+import { signIn, signOut, supabase, syncError, user } from './sync'
 
 const view = ref<'home' | 'session' | 'done'>('home')
 const steps = ref<Step[]>([])
 const i = ref(0)
 const revealed = ref(false)
+const email = ref('')
+const sent = ref('')
+
+async function sendLink() {
+  const { error } = await signIn(email.value)
+  sent.value = error ? error.message : '登入連結已寄出，請到信箱點開'
+}
 
 const step = computed(() => steps.value[i.value])
 const doneToday = computed(() => !!state.log[today()])
@@ -26,7 +34,7 @@ function start() {
 function next(g?: Grade) {
   const { kind, item } = step.value
   const t = today()
-  state.cards[item.id] = kind === 'new' ? newCard(t) : review(state.cards[item.id], g!, t)
+  state.cards[item.id] = { ...(kind === 'new' ? newCard(t) : review(state.cards[item.id], g!, t)), at: Date.now() }
   i.value++
   revealed.value = false
   if (i.value < steps.value.length) return speak(step.value.item.term)
@@ -41,6 +49,20 @@ function next(g?: Grade) {
       <p class="streak">🔥 {{ days }} 天</p>
       <p class="muted">{{ doneToday ? '今天已完成，想多練也可以' : '今天還沒練習' }}</p>
       <button class="primary" @click="start">{{ doneToday ? '再練一次' : '開始今日學習' }}</button>
+
+      <footer v-if="supabase" class="sync">
+        <template v-if="user">
+          <span>☁️ 已同步：{{ user.email }}</span>
+          <button class="link" @click="signOut">登出</button>
+          <p v-if="syncError" class="error">同步失敗：{{ syncError }}</p>
+        </template>
+        <form v-else @submit.prevent="sendLink">
+          <label for="email">登入以跨裝置同步</label>
+          <input id="email" v-model="email" type="email" required placeholder="you@example.com" />
+          <button>寄登入連結</button>
+          <p v-if="sent" class="muted">{{ sent }}</p>
+        </form>
+      </footer>
     </section>
 
     <section v-else-if="view === 'session' && step" class="card">
@@ -103,5 +125,10 @@ button.good { background: #2e9d5b; color: #fff; border-color: #2e9d5b; }
 button.bad { background: #d9534f; color: #fff; border-color: #d9534f; }
 .patterns { list-style: none; padding: 0; margin: 8px 0; text-align: left; display: flex; flex-direction: column; gap: 10px; }
 .patterns .example { display: block; }
+.sync { margin-top: 32px; font-size: 0.9rem; color: #555; }
+.sync form { display: flex; flex-direction: column; gap: 8px; }
+.sync input { font: inherit; padding: 12px; border: 1px solid #ccc; border-radius: 12px; }
+.error { color: #d9534f; }
+button.link { border: none; background: none; padding: 4px 8px; text-decoration: underline; }
 button.icon { border: none; background: none; padding: 4px; font-size: 1.2rem; }
 </style>

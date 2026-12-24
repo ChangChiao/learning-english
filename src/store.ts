@@ -1,5 +1,5 @@
 import { reactive, watch } from 'vue'
-import { type Card, today } from './srs'
+import { type State, today } from './srs'
 
 export type Word = { term: string; meaning: string; example: string }
 export type Scenario = {
@@ -22,9 +22,8 @@ export const scenarios = Object.keys(files).sort().map((k) => files[k])
 const items: Item[] = scenarios.flatMap((s) => s.words.map((w) => ({ ...w, id: `${s.id}:${w.term}`, scenario: s })))
 const byId = new Map(items.map((i) => [i.id, i]))
 
-// ponytail: 先存 localStorage，W2 換成 Supabase 同步
+// 本地永遠是主要儲存，離線也能用；登入後由 sync.ts 跟雲端合併
 const KEY = 'learning-english:v1'
-type State = { cards: Record<string, Card>; log: Record<string, true> }
 export const state = reactive<State>(JSON.parse(localStorage.getItem(KEY) ?? 'null') ?? { cards: {}, log: {} })
 watch(state, (s) => localStorage.setItem(KEY, JSON.stringify(s)), { deep: true })
 

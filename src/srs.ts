@@ -7,7 +7,8 @@ export function addDays(d: string, n: number) {
   return date.toLocaleDateString('sv-SE')
 }
 
-export type Card = { ease: number; interval: number; reps: number; lapses: number; due: string }
+// at：最後作答時間（ms），跨裝置合併時用
+export type Card = { ease: number; interval: number; reps: number; lapses: number; due: string; at?: number }
 export type Grade = 0 | 1 | 2 // 忘記 / 模糊 / 記得
 
 export const newCard = (t: string): Card => ({ ease: 2.5, interval: 1, reps: 0, lapses: 0, due: addDays(t, 1) })
@@ -28,4 +29,13 @@ export function streak(log: Record<string, true>, t: string) {
   let n = 0
   while (log[d]) { n++; d = addDays(d, -1) }
   return n
+}
+
+export type State = { cards: Record<string, Card>; log: Record<string, true> }
+
+// 跨裝置合併：每張卡以 at 較新的為準（同時間保留 a），練習日期取聯集
+export function merge(a: State, b: State): State {
+  const cards = { ...a.cards }
+  for (const [id, c] of Object.entries(b.cards)) if ((c.at ?? 0) > (cards[id]?.at ?? -1)) cards[id] = c
+  return { cards, log: { ...a.log, ...b.log } }
 }
