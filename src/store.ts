@@ -1,5 +1,5 @@
 import { reactive, watch } from 'vue'
-import { type State, today } from './srs'
+import { newCard, type State, today } from './srs'
 
 export type Word = { term: string; meaning: string; example: string }
 export type Scenario = {
@@ -22,9 +22,17 @@ export const scenarios = Object.keys(files).sort().map((k) => files[k])
 const items: Item[] = scenarios.flatMap((s) => s.words.map((w) => ({ ...w, id: `${s.id}:${w.term}`, scenario: s })))
 const byId = new Map(items.map((i) => [i.id, i]))
 
+// 自己的單字掛在一個沒有對話的「我的單字」情境底下
+const MINE: Scenario = { id: 'my', title: '我的單字', level: '', words: [], dialogue: [], patterns: [], questions: [] }
+function itemOf(id: string): Item | undefined {
+  const w = state.words![id]
+  return w ? (w.deleted ? undefined : { ...w, id, scenario: MINE }) : byId.get(id)
+}
+
 // 本地永遠是主要儲存，離線也能用；登入後由 sync.ts 跟雲端合併
 const KEY = 'learning-english:v1'
 export const state = reactive<State>(JSON.parse(localStorage.getItem(KEY) ?? 'null') ?? { cards: {}, log: {} })
+state.words ??= {}
 watch(state, (s) => localStorage.setItem(KEY, JSON.stringify(s)), { deep: true })
 
 export type Question = Scenario['questions'][number]
@@ -38,17 +46,17 @@ export type Step =
 export function buildSession(mini = false): Step[] {
   const t = today()
   const due = Object.entries(state.cards)
-    .filter(([id, c]) => c.due <= t && byId.has(id))
+    .filter(([id, c]) => c.due <= t && itemOf(id))
     .sort((a, b) => a[1].due.localeCompare(b[1].due))
     .slice(0, MAX_REVIEW)
-    .map(([id]): ItemStep => ({ kind: 'review', item: byId.get(id)! }))
+    .map(([id]): ItemStep => ({ kind: 'review', item: itemOf(id)! }))
   const fresh = items
     .filter((i) => !state.cards[i.id])
     .slice(0, NEW_PER_DAY)
     .map((item): ItemStep => ({ kind: 'new', item }))
   // 聽力：用今天新字的情境（新字學完就用複習的情境），隨機一題
   if (mini) return due.length ? due : fresh
-  const scenario = (fresh[0] ?? due[0])?.item.scenario
+  const scenario = [...fresh, ...due].find((s) => s.item.scenario.dialogue.length)?.item.scenario
   if (!scenario) return [...due, ...fresh]
   const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]
   // 跟讀：同一情境隨機 2 句，排除有數字的句子（電話號碼之類辨識難比對）
@@ -80,4 +88,15 @@ export function playDialogue(lines: Scenario['dialogue'], rate: number) {
   speechSynthesis.cancel()
   const speakers = [...new Set(lines.map((l) => l.speaker))]
   for (const l of lines) utter(l.en, rate, [1, 1.3][speakers.indexOf(l.speaker) % 2])
+}
+
+// 我的單字：新增時直接排進複習（明天開始出現），編輯保留複習進度
+export function saveWord(word: { term: string; meaning: string; example: string }, id: string = crypto.randomUUID()) {
+  const isNew = !state.words![id]
+  state.words![id] = { ...word, at: Date.now() }
+  if (isNew) state.cards[id] = { ...newCard(today()), at: Date.now() }
+}
+
+export function removeWord(id: string) {
+  state.words![id] = { ...state.words![id], deleted: true, at: Date.now() }
 }

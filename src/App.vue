@@ -5,10 +5,11 @@ import { buildSession, type ItemStep, speak, state, type Step } from './store'
 import Listen from './Listen.vue'
 import Speak from './Speak.vue'
 import Calendar from './Calendar.vue'
+import Words from './Words.vue'
 import { signIn, signOut, supabase, syncError, user } from './sync'
 import { disablePush, enablePush, pushError, pushOn, pushSupported, remindAt } from './push'
 
-const view = ref<'home' | 'session' | 'done'>('home')
+const view = ref<'home' | 'session' | 'done' | 'words'>('home')
 const steps = ref<Step[]>([])
 const i = ref(0)
 const revealed = ref(false)
@@ -25,6 +26,7 @@ async function login() {
 const step = computed(() => steps.value[i.value])
 const card = computed(() => (step.value?.kind === 'new' || step.value?.kind === 'review' ? (step.value as ItemStep) : undefined))
 const doneToday = computed(() => !!state.log[today()])
+const myCount = computed(() => Object.values(state.words!).filter((w) => !w.deleted).length)
 const info = computed(() => streakInfo(state.log, today()))
 const days = computed(() => info.value.streak)
 // 今天學到新字的情境，結束時複習它們的句型
@@ -69,6 +71,7 @@ function advance() {
       <button class="primary" @click="start()">{{ doneToday ? '再練一次' : '開始今日學習' }}</button>
       <button v-if="!doneToday" class="link" @click="start(true)">只有 1 分鐘？迷你模式（只複習）</button>
       <Calendar />
+      <button class="link" @click="view = 'words'">📒 我的單字（{{ myCount }}）</button>
 
       <footer v-if="supabase" class="sync">
         <template v-if="user">
@@ -95,6 +98,10 @@ function advance() {
       </footer>
     </section>
 
+    <section v-else-if="view === 'words'" class="card">
+      <Words @back="view = 'home'" />
+    </section>
+
     <section v-else-if="view === 'session' && step?.kind === 'listen'" class="card">
       <Listen :key="i" :scenario="step.scenario" :question="step.question" @done="advance" />
     </section>
@@ -114,7 +121,7 @@ function advance() {
 
       <template v-if="card.kind === 'new' || revealed">
         <p class="meaning">{{ card.item.meaning }}</p>
-        <p class="example">
+        <p v-if="card.item.example" class="example">
           {{ card.item.example }}
           <button class="icon" aria-label="播放例句" @click="speak(card.item.example)">🔊</button>
         </p>

@@ -42,3 +42,12 @@ test('calendar grid starts on Sunday and ends at today', () => {
   expect(cells.filter((c) => c?.done).map((c) => c!.date)).toEqual(['2026-12-23']) // 9/1 超過 16 週
   expect(cells.findLast((c) => c)!.date).toBe(t)
 })
+
+test('merge my words: newer edit or delete wins, old remote data without words is fine', () => {
+  const w = { term: 'deadline', meaning: '期限', example: '', at: 1 }
+  const edited = { ...w, meaning: '截止日', at: 2 }
+  const gone = { ...w, deleted: true as const, at: 3 }
+  expect(merge({ cards: {}, log: {}, words: { x: w } }, { cards: {}, log: {}, words: { x: edited } }).words!.x).toBe(edited)
+  expect(merge({ cards: {}, log: {}, words: { x: gone } }, { cards: {}, log: {}, words: { x: edited } }).words!.x).toBe(gone)
+  expect(merge({ cards: {}, log: {} }, { cards: {}, log: {}, words: { x: w } }).words).toEqual({ x: w })
+})

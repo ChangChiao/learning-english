@@ -25,13 +25,20 @@ export function review(c: Card, g: Grade, t: string): Card {
 
 export { streakInfo } from '../supabase/functions/_shared/streak'
 
-export type State = { cards: Record<string, Card>; log: Record<string, true> }
+// 自己新增的單字；刪除留下 deleted 標記，同步時才不會被另一台裝置的舊資料救回來
+export type MyWord = { term: string; meaning: string; example: string; at: number; deleted?: true }
+export type State = { cards: Record<string, Card>; log: Record<string, true>; words?: Record<string, MyWord> }
 
-// 跨裝置合併：每張卡以 at 較新的為準（同時間保留 a），練習日期取聯集
+// 每個 id 保留 at 較新的那筆（同時間保留 a）
+function newer<T extends { at?: number }>(a: Record<string, T> = {}, b: Record<string, T> = {}) {
+  const out = { ...a }
+  for (const [id, x] of Object.entries(b)) if ((x.at ?? 0) > (out[id]?.at ?? -1)) out[id] = x
+  return out
+}
+
+// 跨裝置合併：卡片和單字各自以 at 較新的為準，練習日期取聯集
 export function merge(a: State, b: State): State {
-  const cards = { ...a.cards }
-  for (const [id, c] of Object.entries(b.cards)) if ((c.at ?? 0) > (cards[id]?.at ?? -1)) cards[id] = c
-  return { cards, log: { ...a.log, ...b.log } }
+  return { cards: newer(a.cards, b.cards), log: { ...a.log, ...b.log }, words: newer(a.words, b.words) }
 }
 
 // 學習日曆：最近 weeks 週，由週日開始逐欄排列（每欄 7 天）；今天之後是 null
