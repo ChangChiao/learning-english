@@ -4,7 +4,8 @@ import webpush from 'npm:web-push@3'
 import { due, type Log, streakBefore } from './due.ts'
 
 webpush.setVapidDetails('https://learning-english-one-swart.vercel.app', Deno.env.get('VAPID_PUBLIC_KEY')!, Deno.env.get('VAPID_PRIVATE_KEY')!)
-const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+// 新版金鑰專案裡預設的 SUPABASE_SERVICE_ROLE_KEY 會被 RLS 擋住，改用自己設定的 sb_secret_ 金鑰
+const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SERVICE_KEY')!)
 
 Deno.serve(async () => {
   const [{ data: subs, error: e1 }, { data: progress, error: e2 }] = await Promise.all([
