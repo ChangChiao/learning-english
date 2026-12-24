@@ -137,3 +137,11 @@ export function recordCheck(score: number, total: number, wrongIds: string[]) {
 }
 
 export const setPace = (n: number) => (state.pace = { n, at: Date.now() })
+
+// 首頁「今天的內容」：預覽今天會練什麼（不含隨機的部分）
+export function todayPlan() {
+  const t = today()
+  const due = Object.entries(state.cards).filter(([id, c]) => c.due <= t && itemOf(id)).length
+  const fresh = items.filter((i) => !state.cards[i.id]).slice(0, newPerDay())
+  return { review: Math.min(due, MAX_REVIEW), fresh: fresh.length, scenario: fresh[0]?.scenario.title }
+}

@@ -15,7 +15,7 @@ export default defineConfig({
         lang: 'zh-Hant',
         display: 'standalone',
         theme_color: '#2f6fed',
-        background_color: '#f6f5f2',
+        background_color: '#f2f2f7',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

@@ -12,7 +12,11 @@ const label = (c: { date: string; done: boolean }) => `${c.date} ${c.done ? '有
 </script>
 
 <template>
-  <figure class="cal">
+  <section class="card">
+    <div class="head">
+      <span class="card-title">最近 {{ WEEKS }} 週</span>
+      <span class="card-title">練了 {{ recent }} 天 · 累計 {{ total }} 天</span>
+    </div>
     <div class="grid" role="list" :aria-label="`最近 ${WEEKS} 週的練習紀錄`">
       <span
         v-for="(c, n) in cells"
@@ -24,19 +28,18 @@ const label = (c: { date: string; done: boolean }) => `${c.date} ${c.done ? '有
         :aria-hidden="!c || undefined"
       />
     </div>
-    <figcaption class="muted">最近 {{ WEEKS }} 週練了 {{ recent }} 天 · 累計 {{ total }} 天<span v-if="frozen.size" class="note">斜線格 = 用了補救卡</span></figcaption>
-  </figure>
+    <p v-if="frozen.size" class="note">斜線格 = 用了補救卡</p>
+  </section>
 </template>
 
 <style scoped>
-.cal { margin: 24px 0 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.grid { display: grid; grid-template-rows: repeat(7, 13px); grid-auto-flow: column; grid-auto-columns: 13px; gap: 3px; }
-.cell { border-radius: 3px; background: #e2e0da; }
-.cell.done { background: #2f6fed; }
-/* 補救卡：同色系的淺藍加斜線，不只靠顏色區分 */
-.cell.frozen { background: repeating-linear-gradient(135deg, #a9c1f7 0 2px, #e2e0da 2px 4px); }
-.cell.today { outline: 2px solid #222; outline-offset: 1px; }
+.head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.grid { display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; gap: 3px; aspect-ratio: 16 / 7; max-width: 100%; }
+.cell { border-radius: 3px; background: var(--heat-empty); }
+.cell.done { background: var(--heat-done); }
+/* 補救卡：同色系淺色加斜線，不只靠顏色區分 */
+.cell.frozen { background: repeating-linear-gradient(135deg, var(--heat-frozen) 0 2px, var(--heat-empty) 2px 4px); }
+.cell.today { outline: 2px solid var(--text); outline-offset: 1px; }
 .cell.future { background: transparent; }
-figcaption { font-size: 0.9rem; text-align: center; }
-.note { display: block; }
+.note { font-size: 13px; color: var(--text3); }
 </style>

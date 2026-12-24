@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue'
+import Icon from './Icon.vue'
 import { matchWords } from './match'
 import { speak } from './store'
 
-const props = defineProps<{ title: string; lines: string[] }>()
+const props = defineProps<{ lines: string[] }>()
 const emit = defineEmits<{ done: [] }>()
 
 // Chrome / Safari 有，Firefox 沒有
@@ -54,36 +55,44 @@ speak(line.value)
 </script>
 
 <template>
-  <p class="muted">口說跟讀 · {{ title }} · {{ k + 1 }}/{{ lines.length }}</p>
+  <div class="session-body">
+    <p class="muted">第 {{ k + 1 }} 句，共 {{ lines.length }} 句 · 聽完跟著念</p>
+    <section class="card">
+      <p class="line">
+        <template v-if="result">
+          <span v-for="(w, n) in result.words" :key="n" :class="w.ok ? 'ok' : 'miss'">{{ w.word }} </span>
+        </template>
+        <template v-else>{{ line }}</template>
+      </p>
+      <button class="btn btn-secondary" @click="speak(line, 0.8)"><Icon name="speaker" :size="18" /> 再聽一次</button>
+    </section>
 
-  <p class="line">
-    <template v-if="result">
-      <span v-for="(w, n) in result.words" :key="n" :class="w.ok ? 'ok' : 'miss'">{{ w.word }} </span>
+    <template v-if="SR">
+      <button class="mic" :class="{ on: listening }" :disabled="listening" :aria-label="listening ? '聆聽中' : '開始錄音'" @click="record">
+        <Icon name="mic" :size="32" />
+      </button>
+      <p class="mic-label">{{ listening ? '聆聽中…' : result ? '按一下再念一次' : '按一下開始念' }}</p>
+      <section v-if="result" class="card score">
+        <p><span class="num">{{ result.score }}</span> 分 · {{ result.score >= 80 ? '很棒！' : '再試試看' }}</p>
+        <p class="muted">聽到：「{{ heard }}」</p>
+      </section>
     </template>
-    <template v-else>{{ line }}</template>
-    <button class="icon" aria-label="播放這句" @click="speak(line, 0.8)">🔊</button>
-  </p>
-
-  <template v-if="SR">
-    <button class="mic" :class="{ on: listening }" :disabled="listening" @click="record">
-      {{ listening ? '🎙️ 聆聽中…' : result ? '🎤 再念一次' : '🎤 按下後跟著念' }}
-    </button>
-    <p v-if="result" class="score">{{ result.score >= 80 ? '👍' : '💪' }} {{ result.score }} 分 <span class="muted">聽到：「{{ heard }}」</span></p>
-  </template>
-  <p v-else class="muted">這個瀏覽器不支援語音辨識（請用 Chrome 或 Safari），可以先跳過，或聽完自己念一次。</p>
-  <p v-if="error" class="error">{{ error }}</p>
+    <p v-else class="muted">這個瀏覽器不支援語音辨識（請用 Chrome 或 Safari），可以先跳過，或聽完自己念一次。</p>
+    <p v-if="error" class="error">{{ error }}</p>
+  </div>
 
   <div class="actions">
-    <button :class="{ primary: result || !SR }" @click="next">{{ k + 1 < lines.length ? '下一句' : '完成' }}</button>
+    <button class="btn" :class="result || !SR ? 'btn-primary' : 'btn-plain'" @click="next">{{ k + 1 < lines.length ? '下一句' : '完成' }}</button>
   </div>
 </template>
 
 <style scoped>
-.line { font-size: 1.5rem; line-height: 1.5; margin: 24px 0 0; }
-.ok { color: #2e9d5b; }
-.miss { color: #d9534f; text-decoration: underline wavy; }
-.mic { margin-top: 16px; padding: 18px; font-size: 1.1rem; }
-.mic.on { background: #fdecea; border-color: #d9534f; }
-.score { margin: 0; font-size: 1.2rem; }
-.score .muted { display: block; font-size: 0.9rem; }
+.line { font-size: 24px; font-weight: 600; line-height: 1.45; }
+.ok { color: var(--good-text); }
+.miss { color: var(--danger-text); text-decoration: underline wavy; text-underline-offset: 4px; }
+.mic { align-self: center; width: 80px; height: 80px; border-radius: 40px; border: 0; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; margin-top: 8px; }
+.mic.on { background: var(--danger); }
+.mic-label { text-align: center; color: var(--text3); font-size: 14px; }
+.score { gap: 4px; }
+.num { font-size: 32px; font-weight: 700; }
 </style>
