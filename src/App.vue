@@ -8,12 +8,14 @@ const view = ref<'home' | 'session' | 'done'>('home')
 const steps = ref<Step[]>([])
 const i = ref(0)
 const revealed = ref(false)
-const email = ref('')
-const sent = ref('')
+const account = ref('')
+const password = ref('')
+const loginError = ref('')
 
-async function sendLink() {
-  const { error } = await signIn(email.value)
-  sent.value = error ? error.message : '登入連結已寄出，請到信箱點開'
+async function login() {
+  const { error } = await signIn(account.value.trim(), password.value)
+  loginError.value = error ? '帳號或密碼錯誤' : ''
+  if (!error) password.value = ''
 }
 
 const step = computed(() => steps.value[i.value])
@@ -52,15 +54,16 @@ function next(g?: Grade) {
 
       <footer v-if="supabase" class="sync">
         <template v-if="user">
-          <span>☁️ 已同步：{{ user.email }}</span>
+          <span>☁️ 已同步：{{ user.email?.replace('@example.com', '') }}</span>
           <button class="link" @click="signOut">登出</button>
           <p v-if="syncError" class="error">同步失敗：{{ syncError }}</p>
         </template>
-        <form v-else @submit.prevent="sendLink">
-          <label for="email">登入以跨裝置同步</label>
-          <input id="email" v-model="email" type="email" required placeholder="you@example.com" />
-          <button>寄登入連結</button>
-          <p v-if="sent" class="muted">{{ sent }}</p>
+        <form v-else @submit.prevent="login">
+          <span>登入以跨裝置同步</span>
+          <input v-model="account" aria-label="帳號" autocomplete="username" autocapitalize="none" required placeholder="帳號" />
+          <input v-model="password" aria-label="密碼" type="password" autocomplete="current-password" required placeholder="密碼" />
+          <button>登入</button>
+          <p v-if="loginError" class="error">{{ loginError }}</p>
         </form>
       </footer>
     </section>

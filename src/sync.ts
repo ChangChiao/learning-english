@@ -44,6 +44,7 @@ supabase?.auth.onAuthStateChange((_e, session) => {
   setTimeout(sync)
 })
 
-export const signIn = (email: string) =>
-  supabase!.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin } })
+// Supabase 帳號一定是 Email：只打帳號名稱時補上保留網域（不會真的寄信）
+export const signIn = (account: string, password: string) =>
+  supabase!.auth.signInWithPassword({ email: account.includes('@') ? account : `${account}@example.com`, password })
 export const signOut = () => supabase!.auth.signOut()
