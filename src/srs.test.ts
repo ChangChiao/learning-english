@@ -51,3 +51,12 @@ test('merge my words: newer edit or delete wins, old remote data without words i
   expect(merge({ cards: {}, log: {}, words: { x: gone } }, { cards: {}, log: {}, words: { x: edited } }).words!.x).toBe(gone)
   expect(merge({ cards: {}, log: {} }, { cards: {}, log: {}, words: { x: w } }).words).toEqual({ x: w })
 })
+
+test('merge keeps the newer pace and unions checks', () => {
+  const a = { cards: {}, log: {}, pace: { n: 2, at: 5 }, checks: { '2027-03-24': { score: 70, total: 20, at: 5 } } }
+  const b = { cards: {}, log: {}, pace: { n: 4, at: 9 }, checks: { '2027-06-24': { score: 90, total: 20, at: 9 } } }
+  const m = merge(a, b)
+  expect(m.pace).toEqual({ n: 4, at: 9 })
+  expect(Object.keys(m.checks!).sort()).toEqual(['2027-03-24', '2027-06-24'])
+  expect(merge({ cards: {}, log: {} }, { cards: {}, log: {} }).pace).toBeUndefined()
+})

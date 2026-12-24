@@ -1,5 +1,6 @@
 import { reactive, watch } from 'vue'
-import { newCard, type State, today } from './srs'
+import { newCard, review, type State, today } from './srs'
+import type { QuizItem } from './check'
 
 export type Word = { term: string; meaning: string; example: string }
 export type Scenario = {
@@ -14,7 +15,8 @@ export type Scenario = {
 export type Item = Word & { id: string; scenario: Scenario }
 
 const MAX_REVIEW = 8 // 漏幾天也不會積壓，每天固定上限
-const NEW_PER_DAY = 3
+// 每天新字數：預設 3，程度檢查後可以調整
+export const newPerDay = () => state.pace?.n ?? 3
 
 // 檔名前綴（01-、02-…）決定情境順序，學完一個自動換下一個
 const files = import.meta.glob<Scenario>('./content/*.json', { eager: true, import: 'default' })
@@ -52,7 +54,7 @@ export function buildSession(mini = false): Step[] {
     .map(([id]): ItemStep => ({ kind: 'review', item: itemOf(id)! }))
   const fresh = items
     .filter((i) => !state.cards[i.id])
-    .slice(0, NEW_PER_DAY)
+    .slice(0, newPerDay())
     .map((item): ItemStep => ({ kind: 'new', item }))
   // 新字用完又沒有要複習的那天，隨機挑一個情境練聽說，不會變成 0 步直接打卡
   const any = () => practice(scenarios[Math.floor(Math.random() * scenarios.length)])
@@ -64,7 +66,6 @@ export function buildSession(mini = false): Step[] {
 
 // 內建情境還剩幾個新字沒學
 export const remainingNew = () => items.filter((i) => !state.cards[i.id]).length
-export const NEW_PER_DAY_COUNT = NEW_PER_DAY
 
 // 聽力一題 + 跟讀 2 句（排除有數字的句子，電話號碼之類辨識難比對）
 function practice(scenario: Scenario): Step[] {
@@ -119,3 +120,20 @@ export function saveWord(word: { term: string; meaning: string; example: string 
 export function removeWord(id: string) {
   state.words![id] = { ...state.words![id], deleted: true, at: Date.now() }
 }
+
+// 程度檢查：學過的字（內建 + 自己的）和所有中文意思（當干擾選項）
+export const learnedForCheck = (): QuizItem[] =>
+  Object.keys(state.cards).flatMap((id) => {
+    const i = itemOf(id)
+    return i ? [{ id, term: i.term, meaning: i.meaning }] : []
+  })
+export const allMeanings = () => [...items, ...Object.values(state.words!).filter((w) => !w.deleted)].map((w) => w.meaning)
+
+// 記錄結果；答錯的字當作「忘記」，明天重新複習
+export function recordCheck(score: number, total: number, wrongIds: string[]) {
+  const t = today()
+  state.checks = { ...state.checks, [t]: { score, total, at: Date.now() } }
+  for (const id of wrongIds) state.cards[id] = { ...review(state.cards[id], 0, t), at: Date.now() }
+}
+
+export const setPace = (n: number) => (state.pace = { n, at: Date.now() })
