@@ -54,20 +54,33 @@ export function buildSession(mini = false): Step[] {
     .filter((i) => !state.cards[i.id])
     .slice(0, NEW_PER_DAY)
     .map((item): ItemStep => ({ kind: 'new', item }))
-  // 聽力：用今天新字的情境（新字學完就用複習的情境），隨機一題
   if (mini) return due.length ? due : fresh
+  // 聽力和跟讀：用今天新字的情境，新字學完就用複習字的情境
   const scenario = [...fresh, ...due].find((s) => s.item.scenario.dialogue.length)?.item.scenario
-  if (!scenario) return [...due, ...fresh]
+  return [...due, ...fresh, ...(scenario ? practice(scenario) : [])]
+}
+
+// 聽力一題 + 跟讀 2 句（排除有數字的句子，電話號碼之類辨識難比對）
+function practice(scenario: Scenario): Step[] {
   const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]
-  // 跟讀：同一情境隨機 2 句，排除有數字的句子（電話號碼之類辨識難比對）
   const lines = scenario.dialogue.map((l) => l.en).filter((l) => !/\d/.test(l))
-  const shadow = lines.sort(() => Math.random() - 0.5).slice(0, 2)
   return [
-    ...due,
-    ...fresh,
     { kind: 'listen', scenario, question: pick(scenario.questions) },
-    { kind: 'speak', scenario, lines: shadow },
+    { kind: 'speak', scenario, lines: lines.sort(() => Math.random() - 0.5).slice(0, 2) },
   ]
+}
+
+// 情境列表：每個情境學了幾個字
+export const progressOf = (s: Scenario) => s.words.filter((w) => state.cards[`${s.id}:${w.term}`]).length
+
+// 自選情境加練：這個情境還沒學的字（最多 5 個）+ 聽力 + 跟讀
+export function buildScenarioSession(id: string): Step[] {
+  const scenario = scenarios.find((s) => s.id === id)!
+  const fresh = items
+    .filter((i) => i.scenario === scenario && !state.cards[i.id])
+    .slice(0, 5)
+    .map((item): ItemStep => ({ kind: 'new', item }))
+  return [...fresh, ...practice(scenario)]
 }
 
 function utter(text: string, rate: number, pitch = 1) {

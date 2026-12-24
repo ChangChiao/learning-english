@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { type Grade, newCard, review, streakInfo, today } from './srs'
-import { buildSession, type ItemStep, speak, state, type Step } from './store'
+import { buildScenarioSession, buildSession, type ItemStep, speak, state, type Step } from './store'
 import Listen from './Listen.vue'
 import Speak from './Speak.vue'
 import Calendar from './Calendar.vue'
 import Words from './Words.vue'
+import Scenarios from './Scenarios.vue'
 import { signIn, signOut, supabase, syncError, user } from './sync'
 import { disablePush, enablePush, pushError, pushOn, pushSupported, remindAt } from './push'
 
-const view = ref<'home' | 'session' | 'done' | 'words'>('home')
+const view = ref<'home' | 'session' | 'done' | 'words' | 'scenarios'>('home')
 const steps = ref<Step[]>([])
 const i = ref(0)
 const revealed = ref(false)
@@ -32,8 +33,9 @@ const days = computed(() => info.value.streak)
 // 今天學到新字的情境，結束時複習它們的句型
 const patterns = computed(() => [...new Set(steps.value.flatMap((s) => (s.kind === 'new' ? [s.item.scenario] : [])))].flatMap((s) => s.patterns))
 
-function start(mini = false) {
-  steps.value = buildSession(mini)
+// scenario：從情境列表自選加練
+function start(mini = false, scenario?: string) {
+  steps.value = scenario ? buildScenarioSession(scenario) : buildSession(mini)
   i.value = 0
   revealed.value = false
   view.value = steps.value.length ? 'session' : 'done'
@@ -71,7 +73,10 @@ function advance() {
       <button class="primary" @click="start()">{{ doneToday ? '再練一次' : '開始今日學習' }}</button>
       <button v-if="!doneToday" class="link" @click="start(true)">只有 1 分鐘？迷你模式（只複習）</button>
       <Calendar />
-      <button class="link" @click="view = 'words'">📒 我的單字（{{ myCount }}）</button>
+      <nav class="more">
+        <button class="link" @click="view = 'scenarios'">🗂️ 情境列表</button>
+        <button class="link" @click="view = 'words'">📒 我的單字（{{ myCount }}）</button>
+      </nav>
 
       <footer v-if="supabase" class="sync">
         <template v-if="user">
@@ -96,6 +101,10 @@ function advance() {
           <p v-if="loginError" class="error">{{ loginError }}</p>
         </form>
       </footer>
+    </section>
+
+    <section v-else-if="view === 'scenarios'" class="card">
+      <Scenarios @back="view = 'home'" @pick="(id) => start(false, id)" />
     </section>
 
     <section v-else-if="view === 'words'" class="card">
@@ -174,6 +183,7 @@ button.bad { background: #d9534f; color: #fff; border-color: #d9534f; }
 .sync form { display: flex; flex-direction: column; gap: 8px; }
 .sync input { font: inherit; padding: 12px; border: 1px solid #ccc; border-radius: 12px; }
 .error { color: #d9534f; }
+.more { display: flex; gap: 8px; }
 .remind { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 .remind input { font: inherit; padding: 8px; border: 1px solid #ccc; border-radius: 8px; }
 button.link { border: none; background: none; padding: 4px 8px; text-decoration: underline; }
