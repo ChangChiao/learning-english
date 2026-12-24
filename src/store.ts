@@ -29,7 +29,10 @@ watch(state, (s) => localStorage.setItem(KEY, JSON.stringify(s)), { deep: true }
 
 export type Question = Scenario['questions'][number]
 export type ItemStep = { kind: 'review' | 'new'; item: Item }
-export type Step = ItemStep | { kind: 'listen'; scenario: Scenario; question: Question }
+export type Step =
+  | ItemStep
+  | { kind: 'listen'; scenario: Scenario; question: Question }
+  | { kind: 'speak'; scenario: Scenario; lines: string[] }
 
 export function buildSession(): Step[] {
   const t = today()
@@ -44,10 +47,17 @@ export function buildSession(): Step[] {
     .map((item): ItemStep => ({ kind: 'new', item }))
   // 聽力：用今天新字的情境（新字學完就用複習的情境），隨機一題
   const scenario = (fresh[0] ?? due[0])?.item.scenario
-  const listen: Step[] = scenario
-    ? [{ kind: 'listen', scenario, question: scenario.questions[Math.floor(Math.random() * scenario.questions.length)] }]
-    : []
-  return [...due, ...fresh, ...listen]
+  if (!scenario) return [...due, ...fresh]
+  const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]
+  // 跟讀：同一情境隨機 2 句，排除有數字的句子（電話號碼之類辨識難比對）
+  const lines = scenario.dialogue.map((l) => l.en).filter((l) => !/\d/.test(l))
+  const shadow = lines.sort(() => Math.random() - 0.5).slice(0, 2)
+  return [
+    ...due,
+    ...fresh,
+    { kind: 'listen', scenario, question: pick(scenario.questions) },
+    { kind: 'speak', scenario, lines: shadow },
+  ]
 }
 
 function utter(text: string, rate: number, pitch = 1) {

@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { type Grade, newCard, review, streak, today } from './srs'
 import { buildSession, type ItemStep, speak, state, type Step } from './store'
 import Listen from './Listen.vue'
+import Speak from './Speak.vue'
 import { signIn, signOut, supabase, syncError, user } from './sync'
 import { disablePush, enablePush, pushError, pushOn, pushSupported, remindAt } from './push'
 
@@ -21,7 +22,7 @@ async function login() {
 }
 
 const step = computed(() => steps.value[i.value])
-const card = computed(() => (step.value?.kind === 'listen' ? undefined : (step.value as ItemStep | undefined)))
+const card = computed(() => (step.value?.kind === 'new' || step.value?.kind === 'review' ? (step.value as ItemStep) : undefined))
 const doneToday = computed(() => !!state.log[today()])
 const days = computed(() => streak(state.log, today()))
 // 今天學到新字的情境，結束時複習它們的句型
@@ -37,12 +38,12 @@ function start() {
 }
 
 function sayTerm() {
-  if (step.value && step.value.kind !== 'listen') speak(step.value.item.term)
+  if (card.value) speak(card.value.item.term)
 }
 
 function grade(g?: Grade) {
   const s = step.value
-  if (s.kind === 'listen') return
+  if (s.kind !== 'new' && s.kind !== 'review') return
   const t = today()
   state.cards[s.item.id] = { ...(s.kind === 'new' ? newCard(t) : review(state.cards[s.item.id], g!, t)), at: Date.now() }
   advance()
@@ -91,6 +92,10 @@ function advance() {
 
     <section v-else-if="view === 'session' && step?.kind === 'listen'" class="card">
       <Listen :key="i" :scenario="step.scenario" :question="step.question" @done="advance" />
+    </section>
+
+    <section v-else-if="view === 'session' && step?.kind === 'speak'" class="card">
+      <Speak :key="i" :title="step.scenario.title" :lines="step.lines" @done="advance" />
     </section>
 
     <section v-else-if="view === 'session' && card" class="card">
