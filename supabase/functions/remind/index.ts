@@ -1,7 +1,8 @@
 // 由 pg_cron 每 15 分鐘呼叫；重複呼叫也安全（last_sent 擋住同一天第二次）
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import webpush from 'npm:web-push@3'
-import { due, type Log, streakBefore } from './due.ts'
+import { due, type Log } from './due.ts'
+import { streakInfo } from '../_shared/streak.ts'
 
 webpush.setVapidDetails('https://learning-english-one-swart.vercel.app', Deno.env.get('VAPID_PUBLIC_KEY')!, Deno.env.get('VAPID_PRIVATE_KEY')!)
 // 新版金鑰專案裡預設的 SUPABASE_SERVICE_ROLE_KEY 會被 RLS 擋住，改用自己設定的 sb_secret_ 金鑰
@@ -20,8 +21,8 @@ Deno.serve(async () => {
     const log = logs.get(sub.user_id) ?? {}
     const date = due(sub, log, new Date())
     if (!date) continue
-    const streak = streakBefore(log, date)
-    const body = streak ? `🔥 已經連續 ${streak} 天，今天還沒練，花 5 分鐘別斷了！` : '今天還沒練習，花 5 分鐘就好！'
+    const { streak } = streakInfo(log, date)
+    const body = (streak ? `🔥 已經連續 ${streak} 天，今天還沒練！` : '今天還沒練習！') + '沒空就用迷你模式，1 分鐘也算。'
     try {
       await webpush.sendNotification(sub.subscription, JSON.stringify({ title: '每日英文', body }))
       await db.from('push_subscriptions').update({ last_sent: date }).eq('endpoint', sub.endpoint)

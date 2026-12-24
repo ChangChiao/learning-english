@@ -23,13 +23,7 @@ export function review(c: Card, g: Grade, t: string): Card {
   return { ease, interval, reps, lapses: c.lapses, due: addDays(t, interval) }
 }
 
-// 今天練過就從今天往回數；今天還沒練就從昨天數（還有機會延續）
-export function streak(log: Record<string, true>, t: string) {
-  let d = log[t] ? t : addDays(t, -1)
-  let n = 0
-  while (log[d]) { n++; d = addDays(d, -1) }
-  return n
-}
+export { streakInfo } from '../supabase/functions/_shared/streak'
 
 export type State = { cards: Record<string, Card>; log: Record<string, true> }
 

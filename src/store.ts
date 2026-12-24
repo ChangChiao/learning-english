@@ -34,7 +34,8 @@ export type Step =
   | { kind: 'listen'; scenario: Scenario; question: Question }
   | { kind: 'speak'; scenario: Scenario; lines: string[] }
 
-export function buildSession(): Step[] {
+// mini：迷你模式只做複習（約 1 分鐘）；沒有要複習的就改學新字，不會變成空的一天
+export function buildSession(mini = false): Step[] {
   const t = today()
   const due = Object.entries(state.cards)
     .filter(([id, c]) => c.due <= t && byId.has(id))
@@ -46,6 +47,7 @@ export function buildSession(): Step[] {
     .slice(0, NEW_PER_DAY)
     .map((item): ItemStep => ({ kind: 'new', item }))
   // 聽力：用今天新字的情境（新字學完就用複習的情境），隨機一題
+  if (mini) return due.length ? due : fresh
   const scenario = (fresh[0] ?? due[0])?.item.scenario
   if (!scenario) return [...due, ...fresh]
   const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)]

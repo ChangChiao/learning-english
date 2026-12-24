@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { addDays, calendar, merge, newCard, review, streak } from './srs'
+import { addDays, calendar, merge, newCard, review } from './srs'
 
 test('addDays crosses month/year', () => {
   expect(addDays('2026-12-31', 1)).toBe('2027-01-01')
@@ -20,13 +20,6 @@ test('review schedule', () => {
   expect([c.interval, c.reps, c.lapses, c.due]).toEqual([1, 0, 1, '2027-01-31'])
   for (let i = 0; i < 20; i++) c = review(c, 0, t)
   expect(c.ease).toBe(1.3)
-})
-
-test('streak', () => {
-  const log = { '2026-12-21': true, '2026-12-22': true } as const
-  expect(streak(log, '2026-12-22')).toBe(2)
-  expect(streak(log, '2026-12-23')).toBe(2) // 今天還沒練，不算斷
-  expect(streak(log, '2026-12-24')).toBe(0)
 })
 
 test('merge keeps newer card per word and unions log', () => {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { type Grade, newCard, review, streak, today } from './srs'
+import { type Grade, newCard, review, streakInfo, today } from './srs'
 import { buildSession, type ItemStep, speak, state, type Step } from './store'
 import Listen from './Listen.vue'
 import Speak from './Speak.vue'
@@ -25,12 +25,13 @@ async function login() {
 const step = computed(() => steps.value[i.value])
 const card = computed(() => (step.value?.kind === 'new' || step.value?.kind === 'review' ? (step.value as ItemStep) : undefined))
 const doneToday = computed(() => !!state.log[today()])
-const days = computed(() => streak(state.log, today()))
+const info = computed(() => streakInfo(state.log, today()))
+const days = computed(() => info.value.streak)
 // 今天學到新字的情境，結束時複習它們的句型
 const patterns = computed(() => [...new Set(steps.value.flatMap((s) => (s.kind === 'new' ? [s.item.scenario] : [])))].flatMap((s) => s.patterns))
 
-function start() {
-  steps.value = buildSession()
+function start(mini = false) {
+  steps.value = buildSession(mini)
   i.value = 0
   revealed.value = false
   view.value = steps.value.length ? 'session' : 'done'
@@ -64,7 +65,9 @@ function advance() {
     <section v-if="view === 'home'" class="center">
       <p class="streak">🔥 {{ days }} 天</p>
       <p class="muted">{{ doneToday ? '今天已完成，想多練也可以' : '今天還沒練習' }}</p>
-      <button class="primary" @click="start">{{ doneToday ? '再練一次' : '開始今日學習' }}</button>
+      <p v-if="info.cards" class="muted">🧊 補救卡 × {{ info.cards }}（漏掉一天會自動用掉）</p>
+      <button class="primary" @click="start()">{{ doneToday ? '再練一次' : '開始今日學習' }}</button>
+      <button v-if="!doneToday" class="link" @click="start(true)">只有 1 分鐘？迷你模式（只複習）</button>
       <Calendar />
 
       <footer v-if="supabase" class="sync">
