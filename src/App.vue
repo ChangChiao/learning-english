@@ -4,6 +4,7 @@ import { type Grade, newCard, review, streak, today } from './srs'
 import { buildSession, type ItemStep, speak, state, type Step } from './store'
 import Listen from './Listen.vue'
 import Speak from './Speak.vue'
+import Calendar from './Calendar.vue'
 import { signIn, signOut, supabase, syncError, user } from './sync'
 import { disablePush, enablePush, pushError, pushOn, pushSupported, remindAt } from './push'
 
@@ -64,6 +65,7 @@ function advance() {
       <p class="streak">🔥 {{ days }} 天</p>
       <p class="muted">{{ doneToday ? '今天已完成，想多練也可以' : '今天還沒練習' }}</p>
       <button class="primary" @click="start">{{ doneToday ? '再練一次' : '開始今日學習' }}</button>
+      <Calendar />
 
       <footer v-if="supabase" class="sync">
         <template v-if="user">

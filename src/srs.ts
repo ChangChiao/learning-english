@@ -39,3 +39,12 @@ export function merge(a: State, b: State): State {
   for (const [id, c] of Object.entries(b.cards)) if ((c.at ?? 0) > (cards[id]?.at ?? -1)) cards[id] = c
   return { cards, log: { ...a.log, ...b.log } }
 }
+
+// 學習日曆：最近 weeks 週，由週日開始逐欄排列（每欄 7 天）；今天之後是 null
+export function calendar(log: Record<string, true>, t: string, weeks = 16) {
+  const start = addDays(t, -new Date(t + 'T00:00:00').getDay() - 7 * (weeks - 1))
+  return Array.from({ length: weeks * 7 }, (_, n) => {
+    const date = addDays(start, n)
+    return date > t ? null : { date, done: !!log[date] }
+  })
+}

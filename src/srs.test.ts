@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { addDays, merge, newCard, review, streak } from './srs'
+import { addDays, calendar, merge, newCard, review, streak } from './srs'
 
 test('addDays crosses month/year', () => {
   expect(addDays('2026-12-31', 1)).toBe('2027-01-01')
@@ -38,4 +38,14 @@ test('merge keeps newer card per word and unions log', () => {
   expect(m.cards).toEqual({ a: fresh, b: old, c: old })
   expect(Object.keys(m.log).sort()).toEqual(['2026-12-23', '2026-12-24'])
   expect(merge(phone, laptop).cards.a).toBe(fresh)
+})
+
+test('calendar grid starts on Sunday and ends at today', () => {
+  const t = '2026-12-24' // 星期四
+  const cells = calendar({ '2026-12-23': true, '2026-09-01': true }, t)
+  expect(cells).toHaveLength(16 * 7)
+  expect(new Date(cells[0]!.date + 'T00:00:00').getDay()).toBe(0)
+  expect(cells.filter((c) => c === null)).toHaveLength(2) // 週五、週六還沒到
+  expect(cells.filter((c) => c?.done).map((c) => c!.date)).toEqual(['2026-12-23']) // 9/1 超過 16 週
+  expect(cells.findLast((c) => c)!.date).toBe(t)
 })
